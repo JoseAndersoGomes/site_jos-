@@ -6,13 +6,16 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard | Votação Basquete</title>
+    <meta name="theme-color" content="#0a0f1c">
+    <title>Dashboard | Meu Mundo NBA</title>
 
     <link rel="stylesheet" href="./../css/dashboards.css">
     <link rel="stylesheet" href="./../css/estilo.css" />
+    <link rel="stylesheet" href="./../css/dashboard.css" />
     <script src="../js/sessao.js"></script>
 
     <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
         rel="stylesheet">
@@ -20,54 +23,186 @@
     <!-- scripts do Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://kit.fontawesome.com/9f7414eb10.js" crossorigin="anonymous"></script>
+
+    <!-- Ajustes visuais do gráfico -->
+    <script>
+        Chart.defaults.font.family = "'Barlow', 'Segoe UI', Tahoma, sans-serif";
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.maintainAspectRatio = false;
+        Chart.defaults.animation.duration = 550;
+        Chart.defaults.animation.easing = 'easeOutQuart';
+        Chart.defaults.layout.padding = { top: 14, right: 4, bottom: 0, left: 0 };
+
+        Chart.defaults.datasets.bar.borderColor = 'transparent';
+        Chart.defaults.datasets.bar.borderRadius = 6;
+        Chart.defaults.datasets.bar.maxBarThickness = 54;
+        Chart.defaults.datasets.bar.categoryPercentage = 0.68;
+        Chart.defaults.datasets.bar.barPercentage = 0.84;
+
+        Chart.defaults.plugins.legend.display = false;
+        Chart.defaults.plugins.tooltip.backgroundColor = '#0c1524';
+        Chart.defaults.plugins.tooltip.titleColor = '#ffffff';
+        Chart.defaults.plugins.tooltip.bodyColor = '#d7dfeb';
+        Chart.defaults.plugins.tooltip.borderColor = '#2a3a55';
+        Chart.defaults.plugins.tooltip.borderWidth = 1;
+        Chart.defaults.plugins.tooltip.padding = 12;
+        Chart.defaults.plugins.tooltip.cornerRadius = 6;
+        Chart.defaults.plugins.tooltip.boxWidth = 8;
+        Chart.defaults.plugins.tooltip.boxHeight = 8;
+        Chart.defaults.plugins.tooltip.boxPadding = 5;
+        Chart.defaults.plugins.tooltip.titleFont = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 13,
+            weight: '600'
+        };
+        Chart.defaults.plugins.tooltip.bodyFont = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 12
+        };
+        Chart.defaults.plugins.tooltip.callbacks.label = function (context) {
+            return context.parsed.y + ' votos';
+        };
+
+        Chart.defaults.scales.category.grid.display = false;
+        Chart.defaults.scales.category.border.display = false;
+        Chart.defaults.scales.category.ticks.color = '#334155';
+        Chart.defaults.scales.category.ticks.padding = 10;
+        Chart.defaults.scales.category.ticks.font = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 12,
+            weight: '600'
+        };
+
+        Chart.defaults.scales.linear.grid.color = 'rgba(15, 23, 42, 0.07)';
+        Chart.defaults.scales.linear.grid.drawTicks = false;
+        Chart.defaults.scales.linear.border.display = false;
+        Chart.defaults.scales.linear.ticks.color = '#64748b';
+        Chart.defaults.scales.linear.ticks.padding = 10;
+        Chart.defaults.scales.linear.ticks.precision = 0;
+        Chart.defaults.scales.linear.ticks.font = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 11
+        };
+
+        // Mostra a quantidade de votos acima de cada barra
+        Chart.register({
+            id: 'valoresBarras',
+            afterDatasetsDraw: function (chart) {
+                const ctx = chart.ctx;
+                ctx.save();
+                ctx.font = "600 12px 'Barlow', 'Segoe UI', sans-serif";
+                ctx.fillStyle = '#1e293b';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+
+                chart.data.datasets.forEach(function (dataset, datasetIndex) {
+                    const meta = chart.getDatasetMeta(datasetIndex);
+                    if (meta.hidden) return;
+
+                    meta.data.forEach(function (bar, index) {
+                        const valor = dataset.data[index];
+                        if (valor === null || valor === undefined) return;
+                        ctx.fillText(valor, bar.x, bar.y - 7);
+                    });
+                });
+
+                ctx.restore();
+            }
+        });
+    </script>
 </head>
 
-<body>
+<body class="dashboard-page">
 
     <div class="janela">
+
         <!-- Menu Lateral -->
-        <div class="header-left">
-            <h1>Basquete</h1>
+        <aside class="header-left">
+            <a class="marca" href="../index.html" aria-label="Voltar para a página inicial">
+                <span>
+                    <strong>Meu Mundo NBA</strong>
+                    <small>Painel de votação</small>
+                </span>
+            </a>
 
-            <div class="hello">
-                <h3>Olá, <span id="b_usuario">usuário</span>!</h3>
+            <div class="usuario">
+                <span>Logado como</span>
+                <h3 id="b_usuario">usuário</h3>
             </div>
 
-            <div class="btn-nav">
-                <h3>Gráfico de Votos</h3>
-            </div>
-
-            <div class="btn-nav-white">
-                <a href="./mural.html">
-                    <h3>Fórum / Avisos</h3>
+            <nav class="menu-painel" aria-label="Navegação do painel">
+                <a class="ativo" href="./dashboard.html" aria-current="page">
+                    <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                    Gráfico de votos
                 </a>
-            </div>
 
-            <div class="btn-logout" onclick="limparSessao()">
-                <h3>Sair</h3>
-            </div>
-        </div>
+                <a href="./mural.html">
+                    <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                    Fórum / avisos
+                </a>
+            </nav>
+
+            <button class="btn-sair" type="button" onclick="limparSessao()">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                Sair
+            </button>
+        </aside>
 
         <!-- Área Principal -->
-        <div class="dash">
-            
-            <div class="btns-dash">
-                <h2 style="color: white; margin-bottom: 20px;">Resultado em Tempo Real: Times Mais Votados</h2>
-            </div>
+        <main class="dash">
+            <div class="conteudo">
 
-            <!-- Ranking com as fotos dos times -->
-            <div id="rankingTimes" class="ranking-times"></div>
-            
-            <!-- Container do Gráfico Único -->
-            <div id="graficos">
-                <div id="graficoVotacao" class="display-block">
-                    <div class="graph">
-                        <canvas id="myChartCanvas"></canvas>
+                <header class="cabecalho">
+                    <span class="tag-cultura">Cultura de rua</span>
+                    <h1>Times mais votados</h1>
+                    <p>
+                        Confira a quantidade de votos recebidos por cada time da NBA.
+                        O ranking e o gráfico são atualizados automaticamente a cada 2 segundos.
+                    </p>
+                </header>
+
+                <section class="secao" aria-labelledby="titulo-ranking">
+                    <div class="secao-topo">
+                        <h2 id="titulo-ranking">Ranking</h2>
+                        <span>Classificação por total de votos</span>
                     </div>
-                </div>
-            </div>
 
-        </div>
+                    <div class="ranking-head" aria-hidden="true">
+                        <span>Pos.</span>
+                        <span class="time">Time</span>
+                        <span class="votos">Votos</span>
+                    </div>
+
+                    <!-- Ranking com as fotos dos times -->
+                    <div id="rankingTimes" class="ranking-times"></div>
+                </section>
+
+                <section class="secao" aria-labelledby="titulo-grafico">
+                    <div class="secao-topo">
+                        <h2 id="titulo-grafico">Votos por time</h2>
+                        <span>Distribuição geral dos votos</span>
+                    </div>
+
+                    <!-- Container do Gráfico Único -->
+                    <div class="grafico-card">
+                        <div id="graficos">
+                            <div id="graficoVotacao" class="display-block">
+                                <div class="graph">
+                                    <canvas id="myChartCanvas"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="rodape">
+                    <p>Meu Mundo NBA &middot; Projeto acadêmico SPTech</p>
+                    <p>Resultados atualizados automaticamente</p>
+                </footer>
+
+            </div>
+        </main>
     </div>
 
     <script>

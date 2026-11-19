@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <link rel="shortcut icon" href="../assets/icon/favicon2.ico" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0f1c">
+    <title>Dashboard | Meu Mundo NBA</title>
+
+    <link rel="stylesheet" href="./../css/dashboards.css">
+    <link rel="stylesheet" href="./../css/estilo.css" />
+    <link rel="stylesheet" href="./../css/dashboard.css" />
+    <script src="../js/sessao.js"></script>
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- scripts do Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://kit.fontawesome.com/9f7414eb10.js" crossorigin="anonymous"></script>
+
+    <!-- Ajustes visuais do gráfico -->
+    <script>
+        Chart.defaults.font.family = "'Barlow', 'Segoe UI', Tahoma, sans-serif";
+        Chart.defaults.font.size = 12;
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.maintainAspectRatio = false;
+        Chart.defaults.animation.duration = 550;
+        Chart.defaults.animation.easing = 'easeOutQuart';
+        Chart.defaults.layout.padding = { top: 14, right: 4, bottom: 0, left: 0 };
+
+        Chart.defaults.datasets.bar.borderColor = 'transparent';
+        Chart.defaults.datasets.bar.borderRadius = 6;
+        Chart.defaults.datasets.bar.maxBarThickness = 54;
+        Chart.defaults.datasets.bar.categoryPercentage = 0.68;
+        Chart.defaults.datasets.bar.barPercentage = 0.84;
+
+        Chart.defaults.plugins.legend.display = false;
+        Chart.defaults.plugins.tooltip.backgroundColor = '#0c1524';
+        Chart.defaults.plugins.tooltip.titleColor = '#ffffff';
+        Chart.defaults.plugins.tooltip.bodyColor = '#d7dfeb';
+        Chart.defaults.plugins.tooltip.borderColor = '#2a3a55';
+        Chart.defaults.plugins.tooltip.borderWidth = 1;
+        Chart.defaults.plugins.tooltip.padding = 12;
+        Chart.defaults.plugins.tooltip.cornerRadius = 6;
+        Chart.defaults.plugins.tooltip.boxWidth = 8;
+        Chart.defaults.plugins.tooltip.boxHeight = 8;
+        Chart.defaults.plugins.tooltip.boxPadding = 5;
+        Chart.defaults.plugins.tooltip.titleFont = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 13,
+            weight: '600'
+        };
+        Chart.defaults.plugins.tooltip.bodyFont = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 12
+        };
+        Chart.defaults.plugins.tooltip.callbacks.label = function (context) {
+            return context.parsed.y + ' votos';
+        };
+
+        Chart.defaults.scales.category.grid.display = false;
+        Chart.defaults.scales.category.border.display = false;
+        Chart.defaults.scales.category.ticks.color = '#334155';
+        Chart.defaults.scales.category.ticks.padding = 10;
+        Chart.defaults.scales.category.ticks.font = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 12,
+            weight: '600'
+        };
+
+        Chart.defaults.scales.linear.grid.color = 'rgba(15, 23, 42, 0.07)';
+        Chart.defaults.scales.linear.grid.drawTicks = false;
+        Chart.defaults.scales.linear.border.display = false;
+        Chart.defaults.scales.linear.ticks.color = '#64748b';
+        Chart.defaults.scales.linear.ticks.padding = 10;
+        Chart.defaults.scales.linear.ticks.precision = 0;
+        Chart.defaults.scales.linear.ticks.font = {
+            family: "'Barlow', 'Segoe UI', sans-serif",
+            size: 11
+        };
+
+        // Mostra a quantidade de votos acima de cada barra
+        document.title = 'antes-register';
+        Chart.register({
+            id: 'valoresBarras',
+            afterDatasetsDraw: function (chart) {
+                const ctx = chart.ctx;
+                ctx.save();
+                ctx.font = "600 12px 'Barlow', 'Segoe UI', sans-serif";
+                ctx.fillStyle = '#1e293b';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+
+                chart.data.datasets.forEach(function (dataset, datasetIndex) {
+                    const meta = chart.getDatasetMeta(datasetIndex);
+                    if (meta.hidden) return;
+
+                    meta.data.forEach(function (bar, index) {
+                        const valor = dataset.data[index];
+                        if (valor === null || valor === undefined) return;
+                        ctx.fillText(valor, bar.x, bar.y - 7);
+                    });
+                });
+
+                ctx.restore();
+                document.title = 'plugin-ran';
+            }
+        });
+    </script>
+</head>
+
+<body class="dashboard-page">
+
+    <div class="janela">
+
+        <!-- Menu Lateral -->
+        <aside class="header-left">
+            <a class="marca" href="../index.html" aria-label="Voltar para a página inicial">
+                <span>
+                    <strong>Meu Mundo NBA</strong>
+                    <small>Painel de votação</small>
+                </span>
+            </a>
+
+            <div class="usuario">
+                <span>Logado como</span>
+                <h3 id="b_usuario">usuário</h3>
+            </div>
+
+            <nav class="menu-painel" aria-label="Navegação do painel">
+                <a class="ativo" href="./dashboard.html" aria-current="page">
+                    <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                    Gráfico de votos
+                </a>
+
+                <a href="./mural.html">
+                    <i class="fa-regular fa-comments" aria-hidden="true"></i>
+                    Fórum / avisos
+                </a>
+            </nav>
+
+            <button class="btn-sair" type="button" onclick="limparSessao()">
+                <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+                Sair
+            </button>
+        </aside>
+
+        <!-- Área Principal -->
+        <main class="dash">
+            <div class="conteudo">
+
+                <header class="cabecalho">
+                    <span class="tag-cultura">Cultura de rua</span>
+                    <h1>Times mais votados</h1>
+                    <p>
+                        Confira a quantidade de votos recebidos por cada time da NBA.
+                        O ranking e o gráfico são atualizados automaticamente a cada 2 segundos.
+                    </p>
+                </header>
+
+                <section class="secao" aria-labelledby="titulo-ranking">
+                    <div class="secao-topo">
+                        <h2 id="titulo-ranking">Ranking</h2>
+                        <span>Classificação por total de votos</span>
+                    </div>
+
+                    <div class="ranking-head" aria-hidden="true">
+                        <span>Pos.</span>
+                        <span class="time">Time</span>
+                        <span class="votos">Votos</span>
+                    </div>
+
+                    <!-- Ranking com as fotos dos times -->
+                    <div id="rankingTimes" class="ranking-times"></div>
+                </section>
+
+                <section class="secao" aria-labelledby="titulo-grafico">
+                    <div class="secao-topo">
+                        <h2 id="titulo-grafico">Votos por time</h2>
+                        <span>Distribuição geral dos votos</span>
+                    </div>
+
+                    <!-- Container do Gráfico Único -->
+                    <div class="grafico-card">
+                        <div id="graficos">
+                            <div id="graficoVotacao" class="display-block">
+                                <div class="graph">
+                                    <canvas id="myChartCanvas"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <footer class="rodape">
+                    <p>Meu Mundo NBA &middot; Projeto acadêmico SPTech</p>
+                    <p>Resultados atualizados automaticamente</p>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+    // Recupera o nome do usuário para a saudação
+    b_usuario.innerHTML = sessionStorage.NOME_USUARIO || "Jogador";
+
+    let proximaAtualizacao;
+
+    // Fotos dos times que aparecem na votação
+    const logosTimes = {
+        Lakers: "../assets/times/lakers.png",
+        Bulls: "../assets/times/bulls.png",
+        Celtics: "../assets/times/celtics.png",
+        Warriors: "../assets/times/warriors.png",
+        Kings: "../assets/times/kings.png",
+        Heat: "../assets/times/heat.png",
+        Spurs: "../assets/times/spurs.png",
+        Mavericks: "../assets/times/mavericks.png"
+    };
+
+    // Monta os cards do ranking com foto, nome e quantidade de votos
+    function mostrarRanking(lista) {
+        const ranking = document.getElementById("rankingTimes");
+        ranking.innerHTML = "";
+
+        for (let i = 0; i < lista.length; i++) {
+            const nome = lista[i].nome;
+            const logo = logosTimes[nome] || "../assets/imgs/nba-oficial.png";
+
+            ranking.innerHTML += `
+                <div class="card-ranking">
+                    <img src="${logo}" alt="Escudo do ${nome}">
+                    <div>
+                        <h3>${nome}</h3>
+                        <p>${lista[i].qtd_votos} voto(s)</p>
+                    </div>
+                    
+                </div>
+            `;
+        }
+    }
+
+    // Carrega o gráfico automaticamente assim que a página abre
+    window.onload = obterDadosGrafico();
+
+    // 1. BUSCAR OS DADOS NO BANCO
+    function obterDadosGrafico() {
+        if (proximaAtualizacao != undefined) {
+            clearTimeout(proximaAtualizacao);
+        }
+
+        // Faz a requisição para a rota que devolve a contagem geral
+        fetch(`/medidas/ultimas`, { cache: 'no-store' }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (resposta) {
+                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
+                    plotarGrafico(resposta);
+                });
+            } else {
+                console.error('Nenhum dado encontrado ou erro na API');
+            }
+        })
+        .catch(function (error) {
+            console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+        });
+    }
+
+    // 2. DESENHAR O GRÁFICO NA TELA
+    function plotarGrafico(resposta) {
+        console.log('Iniciando plotagem do gráfico...');
+
+        // Cores oficiais dos times da NBA
+        const coresTimes = {
+            Lakers: '#552583',
+            Bulls: '#CE1141',
+            Celtics: '#007A33',
+            Warriors: '#006BB6',
+            Kings: '#5A2D81',
+            Heat: '#98002E',
+            Spurs: '#000000',
+            Mavericks: '#00538B'
+        };
+
+        let labels = [];
+        let coresBarras = [];
+        let dados = {
+            labels: labels,
+            datasets: [{
+                label: 'Votos',
+                data: [],
+                backgroundColor: coresBarras,
+                borderWidth: 1
+            }]
+        };
+
+        // Alimenta as listas com o nome do time e a quantidade de votos
+        for (let i = 0; i < resposta.length; i++) {
+            var registro = resposta[i];
+            labels.push(registro.nome); 
+            dados.datasets[0].data.push(registro.qtd_votos);
+            coresBarras.push(coresTimes[registro.nome] || '#ff6b00');
+        }
+
+        mostrarRanking(resposta);
+
+        const config = {
+            type: 'bar', // Gráfico de barras (colunas)
+            data: dados,
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true // Garante que as barras comecem do zero
+                    }
+                }
+            }
+        };
+
+        let myChart = new Chart(
+            document.getElementById('myChartCanvas'),
+            config
+        );
+
+        // Define a atualização para rodar a cada 2 segundos
+        setTimeout(() => atualizarGrafico(dados, myChart), 2000);
+    }
+
+    // 3. ATUALIZAR AS BARRAS EM TEMPO REAL
+    function atualizarGrafico(dados, myChart) {
+        fetch(`/medidas/tempo-real`, { cache: 'no-store' }).then(function (response) {
+            if (response.ok) {
+                response.json().then(function (novoRegistro) {
+                    
+                    // Zera os dados antigos para evitar duplicação no gráfico
+                    dados.labels = [];
+                    dados.datasets[0].data = [];
+
+                    // Coloca as contagens fresquinhas que vieram do banco
+                    let novasCores = [];
+                    for (let i = 0; i < novoRegistro.length; i++) {
+                        dados.labels.push(novoRegistro[i].nome);
+                        dados.datasets[0].data.push(novoRegistro[i].qtd_votos);
+                        novasCores.push(coresTimes[novoRegistro[i].nome] || '#ff6b00');
+                    }
+                    dados.datasets[0].backgroundColor = novasCores;
+
+                    mostrarRanking(novoRegistro);
+
+                    // Manda o Chart.js atualizar visualmente a altura das barras
+                    myChart.update();
+                    
+                    proximaAtualizacao = setTimeout(() => atualizarGrafico(dados, myChart), 2000);
+                });
+            } else {
+                console.error('Nenhum dado encontrado na atualização');
+                proximaAtualizacao = setTimeout(() => atualizarGrafico(dados, myChart), 2000);
+            }
+        })
+        .catch(function (error) {
+            console.error(`Erro na obtenção dos dados p/ atualização: ${error.message}`);
+            proximaAtualizacao = setTimeout(() => atualizarGrafico(dados, myChart), 2000);
+        });
+    }
+    </script>
+<script>
+setTimeout(function () {
+    const mock = [
+        { nome: 'Lakers', qtd_votos: 182 }, { nome: 'Bulls', qtd_votos: 165 },
+        { nome: 'Celtics', qtd_votos: 148 }, { nome: 'Warriors', qtd_votos: 131 },
+        { nome: 'Kings', qtd_votos: 114 }, { nome: 'Heat', qtd_votos: 97 },
+        { nome: 'Spurs', qtd_votos: 82 }, { nome: 'Mavericks', qtd_votos: 64 }
+    ];
+    mostrarRanking(mock);
+    new Chart(document.getElementById('myChartCanvas'), {
+        type: 'bar',
+        data: {
+            labels: mock.map(function (t) { return t.nome; }),
+            datasets: [{
+                label: 'Votos',
+                data: mock.map(function (t) { return t.qtd_votos; }),
+                backgroundColor: ['#552583', '#CE1141', '#007A33', '#006BB6', '#5A2D81', '#98002E', '#000000', '#00538B'],
+                borderWidth: 1
+            }]
+        },
+        options: { scales: { y: { beginAtZero: true } } }
+    });
+}, 350);
+</script>
+</body>
+
+</html>
