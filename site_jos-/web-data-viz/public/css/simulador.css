@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Meu Mundo NBA — desafio de arremesso
+   Tema claro com placar branco e quadra em azul.
+   ========================================================================== */
+
+/* ==========================================================================
+   Introdução
+   ========================================================================== */
+
+.sim-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: end;
+    gap: 28px 64px;
+    padding-top: clamp(48px, 7vw, 84px);
+    padding-bottom: clamp(38px, 6vw, 68px);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.sim-hero h1 {
+    max-width: 14ch;
+    margin: 12px 0 0;
+    color: var(--cor-azul);
+    font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+    line-height: 1.05;
+}
+
+.sim-hero h1 em {
+    color: var(--cor-laranja);
+    font-style: normal;
+}
+
+.sim-hero__deck {
+    max-width: 54ch;
+    margin: 18px 0 0;
+    color: var(--cor-texto-suave);
+    font-size: 0.98rem;
+}
+
+/* Cartão de regras */
+.sim-rules {
+    padding: clamp(22px, 3vw, 30px);
+    border: 1px solid var(--cor-borda);
+    border-top: 4px solid var(--cor-laranja);
+    border-radius: var(--raio);
+    background: var(--cor-card);
+    box-shadow: var(--sombra);
+}
+
+.sim-rules h2 {
+    margin: 0 0 12px;
+    color: var(--cor-azul);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+.sim-rules ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: rule;
+}
+
+.sim-rules li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    counter-increment: rule;
+}
+
+.sim-rules li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.sim-rules li::before {
+    content: counter(rule, decimal-leading-zero);
+    color: var(--cor-laranja);
+    font-family: var(--fonte-titulo);
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   Área do jogo
+   ========================================================================== */
+
+.sim-section {
+    padding: clamp(40px, 6vw, 72px) 0;
+    background: var(--cor-fundo);
+}
+
+.sim-board {
+    max-width: 980px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-card);
+    box-shadow: var(--sombra);
+}
+
+/* Placar ---------------------------------------------------------------- */
+
+.sim-scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.sim-score {
+    padding: 16px clamp(14px, 2vw, 24px);
+    border-right: 1px solid var(--cor-borda);
+    text-align: center;
+}
+
+.sim-score:last-child {
+    border-right: 0;
+}
+
+.sim-score span {
+    display: block;
+    color: var(--cor-azul);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.sim-score small {
+    display: block;
+    margin-top: 6px;
+    color: var(--cor-texto-suave);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Quadra ---------------------------------------------------------------- */
+
+.sim-court {
+    position: relative;
+    height: clamp(250px, 34vw, 340px);
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        linear-gradient(180deg, rgba(20, 44, 92, 0.82) 0%, rgba(20, 44, 92, 0.94) 100%),
+        url('../assets/imgs/quadra-noite.jpg') center 65% / cover no-repeat;
+}
+
+.sim-court::before {
+    content: "";
+    position: absolute;
+    inset: 8% 6%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.sim-court::after {
+    content: "";
+    position: absolute;
+    right: 6%;
+    bottom: 18%;
+    left: 6%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Cesta */
+.sim-hoop {
+    position: absolute;
+    top: 17%;
+    right: 10%;
+    width: 104px;
+    height: 110px;
+}
+
+.sim-backboard {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 64px;
+    height: 48px;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sim-rim {
+    position: absolute;
+    top: 44px;
+    right: 8px;
+    width: 42px;
+    height: 11px;
+    border: 3px solid var(--cor-laranja);
+    border-radius: 50%;
+}
+
+.sim-net {
+    position: absolute;
+    top: 54px;
+    right: 12px;
+    width: 34px;
+    height: 36px;
+    border-right: 1px solid rgba(255, 255, 255, 0.55);
+    border-left: 1px solid rgba(255, 255, 255, 0.55);
+    background: repeating-linear-gradient(90deg,
+            transparent 0 6px,
+            rgba(255, 255, 255, 0.42) 6px 7px);
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%);
+}
+
+/* Bola */
+.sim-ball {
+    position: absolute;
+    bottom: 17%;
+    left: 50%;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #FFA05C 0%, var(--cor-laranja) 45%, #B94E00 100%);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+    transform: translateX(-50%);
+}
+
+.sim-ball::before,
+.sim-ball::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(30, 36, 43, 0.45);
+}
+
+.sim-ball::before {
+    border-right-color: transparent;
+    border-left-color: transparent;
+    transform: scaleX(0.52);
+}
+
+.sim-ball::after {
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+    transform: scaleY(0.52);
+}
+
+/* Animações controladas pelo simulador.js */
+.sim-court.is-made .sim-ball {
+    animation: sim-made 0.75s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+
+.sim-court.is-missed .sim-ball {
+    animation: sim-missed 0.75s ease-out forwards;
+}
+
+@keyframes sim-made {
+    0% {
+        left: 50%;
+        bottom: 17%;
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    72% {
+        left: 82%;
+        bottom: 70%;
+        opacity: 1;
+        transform: translateX(-50%) scale(0.62);
+    }
+
+    100% {
+        left: 84%;
+        bottom: 73%;
+        opacity: 0;
+        transform: translateX(-50%) scale(0.28);
+    }
+}
+
+@keyframes sim-missed {
+    0% {
+        left: 50%;
+        bottom: 17%;
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    65% {
+        left: 91%;
+        bottom: 62%;
+        opacity: 1;
+        transform: translateX(-50%) scale(0.62);
+    }
+
+    100% {
+        left: 98%;
+        bottom: 42%;
+        opacity: 0;
+        transform: translateX(-50%) scale(0.44);
+    }
+}
+
+/* Mensagem sobre a quadra */
+.sim-message {
+    position: absolute;
+    bottom: clamp(16px, 3vw, 26px);
+    left: clamp(16px, 3vw, 28px);
+    z-index: 3;
+    max-width: 34ch;
+    margin: 0;
+    color: #FFFFFF;
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1rem, 2vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.3;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.sim-message--ready {
+    color: #FFFFFF;
+}
+
+.sim-message--perfect {
+    color: var(--cor-laranja);
+}
+
+.sim-message--good {
+    color: #FFD9A0;
+}
+
+.sim-message--ok {
+    color: #E6ECF5;
+}
+
+.sim-message--miss {
+    color: #FFB3BC;
+}
+
+/* ==========================================================================
+   Régua de força
+   ========================================================================== */
+
+.sim-meter-wrap {
+    padding: 20px clamp(16px, 3vw, 28px) 6px;
+}
+
+.sim-meter {
+    position: relative;
+    height: 20px;
+    overflow: visible;
+    border: 1px solid var(--cor-borda);
+    border-radius: 999px;
+    background: #EEF1F5;
+}
+
+.sim-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+}
+
+.sim-zone--perfect {
+    left: 46%;
+    width: 8%;
+    background: var(--cor-laranja);
+}
+
+.sim-zone--good {
+    left: 41%;
+    width: 18%;
+    background: rgba(255, 107, 0, 0.42);
+}
+
+.sim-zone--ok {
+    left: 35%;
+    width: 30%;
+    background: rgba(29, 66, 138, 0.16);
+}
+
+.sim-marker {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 4px;
+    height: 30px;
+    border-radius: 2px;
+    background: var(--cor-azul);
+    box-shadow: 0 0 0 2px #FFFFFF, 0 2px 8px rgba(0, 0, 0, 0.25);
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.sim-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    color: var(--cor-texto-suave);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Controles
+   ========================================================================== */
+
+.sim-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px clamp(16px, 3vw, 28px) 6px;
+}
+
+.sim-controls .btn {
+    min-width: 150px;
+}
+
+/* Botões claros precisam de contorno azul nesta área */
+.sim-controls .btn--ghost {
+    border-color: var(--cor-azul);
+    background: transparent;
+    color: var(--cor-azul);
+}
+
+.sim-controls .btn--ghost:hover {
+    background: var(--cor-azul);
+    border-color: var(--cor-azul);
+    color: #FFFFFF;
+}
+
+.sim-controls .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
+    transform: none;
+    box-shadow: none;
+}
+
+.sim-hint {
+    margin: 0;
+    padding: 6px clamp(16px, 3vw, 28px) 22px;
+    color: var(--cor-texto-suave);
+    font-size: 0.82rem;
+}
+
+.sim-hint kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    border: 1px solid var(--cor-borda);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: var(--cor-fundo);
+    color: var(--cor-azul);
+    font-family: var(--fonte-texto);
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .sim-hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    .sim-scoreboard {
+        grid-template-columns: 1fr;
+    }
+
+    .sim-score {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--cor-borda);
+        text-align: left;
+    }
+
+    .sim-score:last-child {
+        border-bottom: 0;
+    }
+
+    .sim-score span {
+        font-size: 1.6rem;
+    }
+
+    .sim-score small {
+        margin-top: 0;
+    }
+
+    .sim-court {
+        height: 250px;
+    }
+
+    .sim-hoop {
+        right: 6%;
+        transform: scale(0.82);
+        transform-origin: top right;
+    }
+
+    .sim-message {
+        top: 14px;
+        bottom: auto;
+        max-width: 20ch;
+        font-size: 0.92rem;
+    }
+
+    .sim-controls .btn {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sim-court.is-made .sim-ball,
+    .sim-court.is-missed .sim-ball {
+        animation-duration: 0.01s;
+    }
+}

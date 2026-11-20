@@ -4,141 +4,407 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>História e Transformação do Basquete | Meu Mundo NBA</title>
+    <meta name="description" content="A história do basquete: de James Naismith e as cestas de pêssego ao jogo global, passando pelo Dream Team, streetwear e basquete feminino.">
+    <title>História do basquete — Meu Mundo NBA</title>
 
-    <link rel="stylesheet" href="./css/estilo.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="./css/site.css">
     <link rel="icon" href="./assets/imgs/nba-oficial.png">
 </head>
 
 <body>
 
-    <!-- Cabeçalho -->
-    <div class="header">
-        <div class="container">
-            <div class="começo">
-                <a href="index.html">
-                    <img src="./assets/imgs/nba-oficial.png" alt="Logo NBA" class="logo-nba">
-                </a>
+    <header class="site-header" data-header>
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="40" height="40">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
 
-                <h1 class="titulo-nba">
-                    <span class="texto-azul">HISTÓRIA DO</span>
-                    <span class="texto-vermelho">BASQUETE</span>
-                </h1>
+            <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="historia_basquete.html" aria-current="page">História</a>
+                <a href="minha_vida_basquete.html">Minha história</a>
+                <a href="lenda_michael_jordan.html">Lendas</a>
+                <a href="simulador.html">Desafio</a>
+            </nav>
 
-                <nav class="menu">
-                    <a href="index.html">Voltar ao Início</a>
+            <div class="site-header__actions">
+                <a class="btn btn--orange btn--sm" href="votacao.html">Votar</a>
+                <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="siteNav"
+                    aria-expanded="false" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="page-hero page-hero--history">
+            <div class="page-hero__media">
+                <img src="./assets/imgs/historia-basquete.jpg" alt="Cena histórica do basquete" fetchpriority="high">
+            </div>
+            <div class="page-hero__content wrap">
+                <nav class="breadcrumb" aria-label="Você está aqui">
+                    <a href="index.html">Início</a>
+                    <span>/</span>
+                    <span>História</span>
                 </nav>
+                <p class="eyebrow">1891 — hoje</p>
+                <h1>A história de um jogo que atravessou o <em>mundo</em></h1>
+                <p class="page-hero__deck">
+                    Nasceu em uma escola de Springfield, cruzou oceanos e virou linguagem universal.
+                    Esta é a linha do tempo do basquete.
+                </p>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- A Origem do Basquetebol -->
-    <div class="secao-texto">
-        <div class="container">
-            <div class="bloco">
-                <img src="./assets/imgs/james-naismith.jpg" alt="James Naismith e as cestas de pêssego">
-                <div class="bloco-texto">
-                    <h2>A Origem do Basquetebol (1891)</h2>
+        <!-- Origem -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">O começo</p>
+                        <h2>Treze regras e uma cesta de pêssego</h2>
+                    </div>
                     <p>
-                        O basquetebol nasceu em dezembro de 1891 na cidade de Springfield, Massachusetts (EUA), fruto da criatividade do professor de educação física canadense <strong>Dr. James Naismith</strong>.
-                        Enfrentando o rigoroso inverno da região, que impedia a prática de esportes ao ar livre, Naismith teve de conceber uma atividade dinâmica para ser praticada em recinto fechado.
-                        Com apenas duas cestas de apanha de pêssegos pregadas a uma altura de 3,05 metros e uma bola de futebol, estabeleceu 13 regras básicas focadas na inteligência, no passe rápido e na agilidade, proibindo o contato físico violento.
+                        O inverno de Massachusetts pedia um jogo de interior. James Naismith
+                        respondeu com algo que ninguém tinha visto antes.
                     </p>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- A Evolução do Jogo -->
-    <div class="secao-texto">
-        <div class="container">
-            <div class="bloco">
-                <img src="./assets/imgs/dream-team-1992.jpg" alt="Dream Team nas Olimpíadas">
-                <div class="bloco-texto">
-                    <h2>A Fascinante Evolução do Basquete</h2>
-                    <p>
-                        Ao longo das décadas, o basquetebol passou por transformações profundas que revolucionaram a sua dinâmica.
-                        Nas primeiras décadas, o jogo era mais lento e físico. No entanto, marcos históricos como a fundação da NBA em 1946, a introdução do relógio de 24 segundos nos anos 50 (que acelerou o ritmo das partidas) e a criação da linha de três pontos mudaram completamente a estratégia tática e técnica.
-                    </p>
-                    <p>
-                        O ponto alto da globalização ocorreu na década de 1990 com a chegada do lendário <i>Dream Team</i> aos Jogos Olímpicos e a expansão internacional da NBA. O basquete evoluiu de um jogo recreativo escolar nos EUA para um fenômeno tecnológico, multimídia e global, praticado por centenas de milhões de atletas com uma espetacularidade sem precedentes.
-                    </p>
+                <div class="split">
+                    <div class="split__media split__media--portrait" data-reveal>
+                        <img src="./assets/imgs/james-naismith.jpg" alt="James Naismith e as cestas de pêssego"
+                            loading="lazy">
+                        <span class="split__index">1891</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">Springfield, Massachusetts</p>
+                        <h2>Uma bola de futebol e duas cestas na parede</h2>
+                        <p>
+                            O basquetebol nasceu em dezembro de 1891, fruto da criatividade do professor
+                            de educação física canadense <strong>Dr. James Naismith</strong>. O rigoroso
+                            inverno da região impedia os esportes ao ar livre, e ele precisava de uma
+                            atividade dinâmica para ser praticada em recinto fechado.
+                        </p>
+                        <p>
+                            Com duas cestas de apanhar pêssegos pregadas a <strong>3,05 metros</strong>
+                            de altura e uma bola de futebol, Naismith estabeleceu <strong>13 regras
+                            básicas</strong> focadas na inteligência, no passe rápido e na agilidade.
+                            O contato físico violento ficou de fora.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Cultura Streetwear e Arte Urbana -->
-    <div class="secao-texto">
-        <div class="container">
-            <div class="bloco">
-                <img src="./assets/imgs/streetwear.jpg" alt="Tênis e moda streetwear do basquete">
-                <div class="bloco-texto">
-                    <h2>Cultura, Moda e o Movimento Streetwear</h2>
+        <!-- Linha do tempo -->
+        <section class="section section--paper-alt">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Linha do tempo</p>
+                        <h2>Dos primeiros passes ao jogo global</h2>
+                    </div>
                     <p>
-                        A influência do basquete transcendeu as linhas das quadras para redefinir o estilo de vida urbano em todo o mundo. A partir da década de 1980, com o surgimento dos calçados de assinatura e a popularização da cultura Hip-Hop, o basquete tornou-se o principal catalisador do movimento <i>streetwear</i>. Bermudas largas, regatas de times, bonés e tênis icônicos deixaram de ser apenas uniformes esportivos para se tornarem símbolos globais de identidade, arte e expressão jovem.
+                        Sete marcos para entender como o basquete saiu de uma quadra
+                        escolar e se tornou um dos esportes mais populares do planeta.
                     </p>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- O Basquete Feminino -->
-    <div class="secao-texto">
-        <div class="container">
-            <div class="bloco">
-                <img src="./assets/imgs/basquete-feminino.jpg" alt="Basquete feminino">
-                <div class="bloco-texto">
-                    <h2>Pioneirismo e a Força do Basquete Feminino</h2>
-                    <p>
-                        A história do basquete também é marcada por lutas e conquistas históricas das mulheres. Poucos meses após a criação do esporte, Senda Berenson adaptou as regras para a prática feminina em 1892. Desde então, a modalidade consolidou-se com a fundação de ligas profissionais de alto nível, como a WNBA, e conquistas memoráveis do basquete brasileiro em Mundiais e Olimpíadas. O basquete feminino quebra barreiras de gênero diariamente, promovendo igualdade, visibilidade e empoderamento para atletas em todos os continentes.
-                    </p>
+                <div class="timeline">
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1891</span>
+                        <div class="timeline__body">
+                            <h3>O primeiro jogo</h3>
+                            <p>
+                                Naismith pendura duas cestas de pêssego a 3,05 metros e escreve
+                                13 regras. O jogo nasce como uma alternativa para o inverno.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1892</span>
+                        <div class="timeline__body">
+                            <h3>O jogo das mulheres</h3>
+                            <p>
+                                Senda Berenson adapta as regras para a prática feminina.
+                                O basquete começa a se espalhar por escolas e universidades.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1946</span>
+                        <div class="timeline__body">
+                            <h3>A liga que virou NBA</h3>
+                            <p>
+                                É fundada a liga que daria origem à NBA. O basquete profissional
+                                ganha uma estrutura nacional nos Estados Unidos.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1954</span>
+                        <div class="timeline__body">
+                            <h3>Relógio de 24 segundos</h3>
+                            <p>
+                                O limite para atacar acelera o ritmo das partidas e transforma
+                                a forma de jogar. O jogo fica mais dinâmico e ofensivo.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1979</span>
+                        <div class="timeline__body">
+                            <h3>A linha de três pontos</h3>
+                            <p>
+                                A NBA adota o arremesso de três pontos. O espaço da quadra
+                                e a estratégia das equipes mudam para sempre.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1992</span>
+                        <div class="timeline__body">
+                            <h3>Dream Team</h3>
+                            <p>
+                                O time dos sonhos leva o basquete norte-americano às Olimpíadas
+                                e impulsiona a expansão internacional da NBA.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1997</span>
+                        <div class="timeline__body">
+                            <h3>A WNBA</h3>
+                            <p>
+                                É fundada a liga profissional feminina de basquete nos Estados Unidos,
+                                dando visibilidade a uma geração inteira de atletas.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">Hoje</span>
+                        <div class="timeline__body">
+                            <h3>Um esporte sem fronteiras</h3>
+                            <p>
+                                Praticado por centenas de milhões de pessoas, o basquete conecta
+                                escolas, quadras de rua, ligas profissionais e culturas.
+                            </p>
+                        </div>
+                    </article>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Ciência e Alta Performance -->
-    <div class="secao-texto">
-        <div class="container">
-            <div class="bloco">
-                <img src="./assets/imgs/alta-performance.jpg" alt="Treino e alta performance no basquete">
-                <div class="bloco-texto">
-                    <h2>A Ciência e a Alta Performance no Basquete Moderno</h2>
+        <!-- Evolução -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">A evolução</p>
+                        <h2>O jogo mudou junto com o mundo</h2>
+                    </div>
                     <p>
-                        O basquete contemporâneo é impulsionado por avanços científicos e tecnológicos de ponta. A análise de dados estatísticos (<i>analytics</i>), o mapeamento biomecânico e o monitoramento de recuperação física redefiniram o treino dos atletas modernos. O jogo exige uma combinação única de potência aeróbica, raciocínio tático em frações de segundo e resiliência mental, tornando os jogadores de basquete alguns dos atletas mais completos e preparados do mundo esportivo.
+                        Ritmo, espaço, estratégia e cultura. Cada década deixou uma marca
+                        na forma de jogar e de assistir basquete.
                     </p>
                 </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Como Mudou Vidas -->
-    <div class="secao-texto">
-        <div class="container">
-            <div class="bloco">
-                <img src="./assets/imgs/quadra-comunitaria.jpg" alt="Quadra comunitária com jovens jogando basquete">
-                <div class="bloco-texto">
-                    <h2>Como o Basquete Mudou e Transforma Vidas</h2>
-                    <p>
-                        Mais do que cestas e tabelas, o basquete tornou-se uma poderosa ferramenta de transformação humana e social. Em comunidades vulneráveis e periferias urbanas de todo o mundo, as quadras comunitárias funcionam como verdadeiros santuários de oportunidade.
-                        Através de programas esportivos e acadêmicos, o basquete oferece bolsas de estudo universitárias que mudam o destino de gerações inteiras, tirando jovens de contextos de risco e abrindo portas para carreiras profissionais e acadêmicas brilhantes.
-                    </p>
-                    <p>
-                        Além da mobilidade social e da drástica redução dos índices de criminalidade, o esporte molda o caráter: ensina o valor da resiliência após a derrota, o respeito pela diversidade, o trabalho em equipe e fortalece a saúde mental. Para milhões de praticantes, cada drible e cada cesta representam uma vitória diária contra as adversidades da vida.
-                    </p>
+                <div class="split split--reverse">
+                    <div class="split__media split__media--portrait" data-reveal>
+                        <img src="./assets/imgs/dream-team-1992.jpg" alt="Dream Team de 1992 nas Olimpíadas"
+                            loading="lazy">
+                        <span class="split__index">1992</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">1946 — 1990</p>
+                        <h2>Do jogo lento ao espetáculo global</h2>
+                        <p>
+                            Nas primeiras décadas, o jogo era mais lento e físico. A fundação
+                            da NBA em <strong>1946</strong>, o relógio de 24 segundos nos anos 50
+                            e a criação da linha de três pontos mudaram completamente a estratégia
+                            tática e técnica.
+                        </p>
+                        <p>
+                            O ponto alto da globalização veio na década de 1990, com o
+                            <strong>Dream Team</strong> nos Jogos Olímpicos e a expansão
+                            internacional da NBA. O basquete deixou de ser um jogo recreativo
+                            escolar para se tornar um fenômeno multimídia e global.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="split">
+                    <div class="split__media" data-reveal>
+                        <img src="./assets/imgs/streetwear.jpg" alt="Tênis e moda streetwear ligados ao basquete"
+                            loading="lazy">
+                        <span class="split__index">Cultura</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">1980 — hoje</p>
+                        <h2>Quando a quadra virou passarela</h2>
+                        <p>
+                            A partir da década de 1980, os calçados de assinatura e a
+                            popularização da cultura hip-hop transformaram o basquete no
+                            principal catalisador do movimento <strong>streetwear</strong>.
+                        </p>
+                        <p>
+                            Bermudas largas, regatas de times, bonés e tênis icônicos deixaram
+                            de ser apenas uniformes esportivos. Viraram símbolos globais de
+                            identidade, arte e expressão jovem.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="split split--reverse">
+                    <div class="split__media split__media--portrait" data-reveal>
+                        <img src="./assets/imgs/basquete-feminino.jpg" alt="Jogadora de basquete em ação"
+                            loading="lazy">
+                        <span class="split__index">Elas</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">Pioneirismo</p>
+                        <h2>A força do basquete feminino</h2>
+                        <p>
+                            Poucos meses depois da criação do esporte, <strong>Senda Berenson</strong>
+                            adaptou as regras para a prática feminina, em 1892. Desde então,
+                            a modalidade consolidou ligas profissionais de alto nível, como a WNBA.
+                        </p>
+                        <p>
+                            O basquete feminino também tem conquistas memoráveis do Brasil em
+                            Mundiais e Olimpíadas. Dentro e fora da quadra, as atletas quebram
+                            barreiras de gênero e ampliam visibilidade, igualdade e empoderamento.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="split">
+                    <div class="split__media" data-reveal>
+                        <img src="./assets/imgs/alta-performance.jpg" alt="Atleta de basquete em treino de força"
+                            loading="lazy">
+                        <span class="split__index">Ciência</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">Alta performance</p>
+                        <h2>O corpo e a mente no limite do segundo</h2>
+                        <p>
+                            O basquete contemporâneo é impulsionado por análise de dados
+                            (<strong>analytics</strong>), mapeamento biomecânico e monitoramento
+                            de recuperação física. O treino deixou de ser só repetição.
+                        </p>
+                        <p>
+                            O jogo exige potência aeróbica, raciocínio tático em frações de
+                            segundo e resiliência mental. Por isso, os jogadores estão entre
+                            os atletas mais completos e preparados do mundo esportivo.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="split split--reverse">
+                    <div class="split__media split__media--portrait" data-reveal>
+                        <img src="./assets/imgs/quadra-comunitaria.jpg"
+                            alt="Jovens jogando basquete em uma quadra de rua" loading="lazy">
+                        <span class="split__index">Impacto</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">Transformação</p>
+                        <h2>Quando a quadra vira ponto de virada</h2>
+                        <p>
+                            Mais do que cestas e tabelas, o basquete é uma ferramenta de
+                            transformação humana e social. Em comunidades vulneráveis e
+                            periferias urbanas, as quadras funcionam como espaços de oportunidade.
+                        </p>
+                        <p>
+                            Programas esportivos e acadêmicos abrem portas para bolsas de estudo
+                            e carreiras. Além da mobilidade social, o esporte ensina resiliência,
+                            respeito à diversidade, trabalho em equipe e fortalece a saúde mental.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Rodapé -->
-    <div class="footer">
-        <div class="container">
-            <p>&copy; 2026 Meu Mundo NBA. Todos os direitos reservados. Projeto institucional acadêmico.</p>
-        </div>
-    </div>
+        <!-- Faixa de fato -->
+        <section class="fact-band">
+            <div class="fact-band__bg">
+                <img src="./assets/imgs/aro-sunset.jpg" alt="Aro de basquete contra o céu ao pôr do sol"
+                    loading="lazy">
+            </div>
+            <div class="wrap" data-reveal>
+                <p class="eyebrow">Um detalhe que nunca mudou</p>
+                <p class="fact-band__num">3,05 m</p>
+                <p>
+                    A altura da cesta é a mesma desde 1891. O que mudou foi tudo o que
+                    se pode fazer com ela: o passe, o arremesso, o drible e a imaginação
+                    de quem joga.
+                </p>
+            </div>
+        </section>
 
+        <!-- Continue -->
+        <section class="section section--ink">
+            <div class="wrap section-head--center" data-reveal>
+                <p class="eyebrow">Continue explorando</p>
+                <h2>O jogo tem muitas histórias</h2>
+                <p>
+                    Conheça as lendas que marcaram época ou leia como o basquete
+                    mudou a minha vida.
+                </p>
+                <div class="actions-center">
+                    <a class="btn btn--orange" href="lenda_michael_jordan.html">
+                        Conhecer as lendas <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="btn btn--ghost" href="minha_vida_basquete.html">Minha história</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                        <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="52" height="52">
+                        <span class="brand__name">Meu Mundo <b>NBA</b></span>
+                    </a>
+                    <p>
+                        Um projeto acadêmico sobre basquete, cultura e histórias
+                        que atravessam gerações.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Navegue</h3>
+                    <a href="historia_basquete.html">História do basquete</a>
+                    <a href="minha_vida_basquete.html">Minha história</a>
+                    <a href="lenda_michael_jordan.html">Michael Jordan</a>
+                    <a href="lenda_kobe_bryant.html">Kobe Bryant</a>
+                    <a href="lenda_lebron_james.html">LeBron James</a>
+                </div>
+
+               
+            </div>
+
+            <div class="footer-bottom">
+                
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/site.js"></script>
 </body>
 
 </html>

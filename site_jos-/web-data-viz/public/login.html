@@ -1,89 +1,92 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>AquaTech | Login</title>
+    <meta name="description" content="Entre na sua conta do Meu Mundo NBA para votar e acompanhar os resultados.">
+    <title>Entrar — Meu Mundo NBA</title>
 
     <script src="./js/sessao.js"></script>
 
-    <link rel="stylesheet" href="./css/login.css">
+    <link rel="stylesheet" href="./css/conta.css">
     <link rel="icon" href="./assets/icon/favicon2.ico">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
-<body>
+<body class="auth-page">
 
-    <!--Header-->
+    <main class="auth">
+        <section class="auth__visual" aria-label="Basquete ao pôr do sol">
+            <img src="./assets/imgs/cesta-sunset.jpg" alt="Cesta de basquete iluminada pelo sol" fetchpriority="high">
 
-    <div class="header">
-        <div class="container">
-            <h1 class="titulo">AquaTech</h1>
-            <ul class="navbar">
-                <li>
-                    <a href="index.html">Inicial</a>
-                </li>
-                <li>
-                    <a href="simulador.html">Simulador</a>
-                </li>
-                <li>|</li>
-                <li class="agora">
-                    <a href="#">Login</a>
-                </li>
-                <li>
-                    <a href="cadastro.html">Cadastro</a>
-                </li>
-            </ul>
-        </div>
-    </div>
+            <a class="brand auth__brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="42" height="42">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
 
-
-    <div class="login">
-        <div class="alerta_erro">
-            <div class="card_erro" id="cardErro">
-                <span id="mensagem_erro"></span>
+            <div class="auth__visual-content">
+                <p class="eyebrow">Acesso</p>
+                <p class="auth__quote">O jogo começa <em>aqui</em>.</p>
+                <p class="auth__caption">
+                    Entre para votar, acompanhar os resultados e continuar a conversa.
+                    Se ainda não tem conta, <a href="cadastro.html">crie a sua</a>.
+                </p>
             </div>
-        </div>
-        <div class="container">
-            <div class="card card-login">
-                <h2>Olá de volta!</h2>
-                <div class="formulario">
-                    <div class="campo">
-                        <span>E-mail:</span>
-                        <input id="email_input" type="text" placeholder="Login">
+        </section>
+
+        <section class="auth__panel">
+            <div class="auth__top">
+                <a class="auth__back" href="index.html">← Voltar ao site</a>
+                <span class="auth__badge">Projeto SPTech</span>
+            </div>
+
+            <div class="auth__card">
+                <p class="eyebrow">Bem-vindo de volta</p>
+                <h1 class="auth__title">Entrar na<br><em>quadra</em></h1>
+                <p class="auth__sub">
+                    Use seu e-mail e senha para acessar a votação e o painel da comunidade.
+                </p>
+
+                <div class="alerta_erro">
+                    <div class="card_erro" id="cardErro">
+                        <span id="mensagem_erro"></span>
                     </div>
-                    <div class="campo">
-                        <span>Senha:</span>
-                        <input id="senha_input" type="password" placeholder="******">
-                    </div>
-                    <button class="botao" onclick="entrar()">Entrar</button>
                 </div>
+
+                <form class="auth__form" onsubmit="return entrar()" novalidate>
+                    <label class="field" for="email_input">
+                        <span>E-mail</span>
+                        <input id="email_input" type="text" placeholder="voce@email.com" autocomplete="email">
+                    </label>
+
+                    <label class="field" for="senha_input">
+                        <span>Senha</span>
+                        <input id="senha_input" type="password" placeholder="Sua senha" autocomplete="current-password">
+                    </label>
+
+                    <button class="botao auth__submit" type="submit">
+                        Entrar <span aria-hidden="true">→</span>
+                    </button>
+                </form>
 
                 <div id="div_aguardar" class="loading-div">
-                    <img src="./assets/imgs/jogador-cesta.jpg" id="loading-gif" style="width: 160px; border-radius: 10px;">
+                    <span id="loading-gif" class="loading-ball" aria-hidden="true"></span>
+                    <span>Entrando...</span>
                 </div>
 
-                <div id="div_erros_login"></div>
+                <div id="div_erros_login" class="auth__errors" role="alert"></div>
+
+                <p class="auth__alt">Ainda não tem conta? <a href="cadastro.html">Criar agora</a></p>
             </div>
-        </div>
-    </div>
 
-    <!--footer inicio-->
-    <div class="footer">
-        <div class="container">
-            <h4>Feito com amor por aluno &hearts; SPTech &copy; 2023-2026</h4>
-        </div>
-    </div>
-    <!--footer fim-->
+            <p class="auth__foot">
+            </p>
+        </section>
+    </main>
 
-</body>
-
-</html>
-
-<script>
+    <script>
     let bloqueio =false
  let lista_erro =[]
 let tentativas =3

@@ -4,144 +4,342 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Como o Basquete Mudou Minha Vida | Meu Mundo NBA</title>
+    <meta name="description" content="Minha história com o basquete: do 6º ano no Maximiliano ao Instituto Superação e ao Paulistano, e tudo o que o jogo me ensinou.">
+    <title>Minha história com o basquete — Meu Mundo NBA</title>
 
-    <link rel="stylesheet" href="./css/estilo.css">
-    <link rel="icon" href="./assets/icon/favicon2.ico">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="./css/site.css">
+    <link rel="icon" href="./assets/imgs/nba-oficial.png">
 </head>
 
 <body>
 
-    <!-- ========== CABEÇALHO ========== -->
-    <header class="header">
-        <div class="container">
-            <div class="começo">
+    <header class="site-header" data-header>
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="40" height="40">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
 
-                <a href="index.html">
-                    <img src="./assets/icon/favicon2.ico" alt="Logo NBA" class="logo-nba">
-                </a>
+            <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="historia_basquete.html">História</a>
+                <a href="minha_vida_basquete.html" aria-current="page">Minha história</a>
+                <a href="lenda_michael_jordan.html">Lendas</a>
+                <a href="simulador.html">Desafio</a>
+            </nav>
 
-                <h1 class="titulo-nba">
-                    <span class="texto-azul">MINHA</span>
-                    <span class="texto-vermelho">HISTÓRIA</span>
-                </h1>
-
-                <nav class="menu">
-                    <a href="index.html">Início</a> |
-                    <a href="historia_basquete.html">História do Basquete</a> |
-                    <a href="minha_vida_basquete.html" class="ativo">Como o Basquete Mudou Minha Vida</a>
-                </nav>
-
+            <div class="site-header__actions">
+                <a class="btn btn--orange btn--sm" href="votacao.html">Votar</a>
+                <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="siteNav"
+                    aria-expanded="false" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- ========== CONTEÚDO PRINCIPAL ========== -->
     <main>
 
-        <h2 class="titulo-pagina">Como o Basquete Mudou Minha Vida</h2>
+        <!-- Hero -->
+        <section class="page-hero page-hero--personal">
+            <div class="page-hero__media">
+                <img src="./assets/imgs/quadra-sunset.jpg" alt="Quadra de basquete ao pôr do sol" fetchpriority="high">
+            </div>
+            <div class="page-hero__content wrap">
+                <nav class="breadcrumb" aria-label="Você está aqui">
+                    <a href="index.html">Início</a>
+                    <span>/</span>
+                    <span>Minha história</span>
+                </nav>
+                <p class="eyebrow">Uma história pessoal</p>
+                <h1>O basquete me encontrou no <em>6º ano</em></h1>
+                <p class="page-hero__deck">
+                    Começou como eletiva na escola. Virou rotina, refúgio e uma das formas
+                    que encontrei de entender quem eu sou.
+                </p>
+            </div>
+        </section>
 
-        <!-- 1. Minha história com o basquete -->
-        <section class="secao-texto">
-            <div class="container">
-                <div class="bloco">
-                    <img src="./assets/imgs/jogador-cesta.jpg" alt="Eu jogando basquete">
-                    <div class="bloco-texto">
-                        <h2>Minha História com o Basquete</h2>
+        <!-- Capítulo 01 -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Capítulo 01</p>
+                        <h2>Primeiro contato</h2>
+                    </div>
+                    <p>
+                        Tudo começou no Maximiliano, entre uma eletiva e outra.
+                        O jogo ainda era só uma descoberta.
+                    </p>
+                </div>
+
+                <div class="split">
+                    <div class="split__media split__media--portrait" data-reveal>
+                        <img src="./assets/imgs/quadra-sunset-2.jpg" alt="Quadra de basquete em Venice Beach"
+                            loading="lazy">
+                        <span class="split__index">01</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">O começo de tudo</p>
+                        <h2>Uma eletiva, uma quadra, uma nova rotina</h2>
                         <p>
-Eu comecei a me apaixonar pelo basquete no 6º ano do Maximiliano, ingressando nas eletivas da escola até ser federado pelo clube Superação e treinar no Colégio Santo Américo.
- Com a pausa da pandemia, fiz novas peneiras e consegui entrar no Paulistano.
-  onde tive que  compensar as grandes desvantagens técnicas e de peso com muito treino até conquistar a titularidade antes da minha saída                        </p>
+                            Comecei a me apaixonar pelo basquete no <strong>6º ano do Maximiliano</strong>,
+                            entrando nas eletivas da escola até ser federado pelo clube
+                            <strong>Superação</strong> e treinar no Colégio Santo Américo.
+                        </p>
                         <p>
-                            Os primeiros treinos pelo Superação foram mais tranquilos e confortáveis, pois o foco não era a competitividade máxima e não mudavam drasticamente a minha rotina.
-                             Mas a situação ficou tensa no Paulistano: logo na primeira semana, o técnico ameaçou cortar meu contrato se eu não fosse ao nutricionista e melhorasse meu físico e minhas habilidades.
-                              Percebi que não era brincadeira e me esforcei para acompanhar o ritmo, até conseguir o preparo adequado. Nesse processo, descobri que amava o basquete, e a prática do esporte se tornou o meu grande refúgio e distanciamento do mundo.
+                            Com a pausa da pandemia, fiz novas peneiras e consegui entrar no
+                            <strong>Paulistano</strong>. Lá, precisei compensar as grandes desvantagens
+                            técnicas e de peso com muito treino até conquistar a titularidade
+                            antes da minha saída.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Como o basquete me ajudou -->
-        <section class="secao-texto">
-            <div class="container">
-                <div class="bloco">
-                    <img src="./assets/imgs/quadra-comunitaria.jpg" alt="Momento em que o basquete me ajudou">
-                    <div class="bloco-texto">
-                        <h2>Como o Basquete Me Ajudou</h2>
+        <!-- Capítulo 02 -->
+        <section class="section section--paper-alt">
+            <div class="wrap">
+                <div class="split split--reverse">
+                    <div class="split__media" data-reveal>
+                        <img src="./assets/imgs/bola-detalhe.jpg" alt="Bola de basquete em detalhe" loading="lazy">
+                        <span class="split__index">02</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">Capítulo 02</p>
+                        <h2>Superação e Santo Américo</h2>
                         <p>
-O basquete me ajudou no autorreconhecimento, a descobrir como eu me enxergava e a definir a minha identidade.
- Ele também me auxiliou muito a perder a timidez e a superar minha dificuldade de comunicação, já que eu precisava interagir o tempo todo com o time.
-  Foi ali que percebi que eu ditava grande parte das emoções da equipe: a forma como eu me expressava influenciava os outros a sentirem o mesmo.
-   Por isso, eu sempre tentava demonstrar confiança e alegria para, muitas vezes, deixar um ambiente ríspido um pouco mais leve.                        </p>
+                            Os primeiros treinos pelo Superação foram mais tranquilos e confortáveis.
+                            O foco não era a competitividade máxima, e o basquete ainda não mudava
+                            drasticamente a minha rotina.
+                        </p>
                         <p>
-O basquete sempre me ajudou a virar a página.
- Quando perdi meu avô, tive muita dificuldade de aceitação.
-  Então, no dia seguinte, fui jogar em um parque, o que me ajudou a aliviar a dor e a conseguir seguir em frente.
-   Além disso, o esporte melhorou muito a minha alimentação e a minha coordenação motora, sem contar que aumentou bastante o meu foco, ajudando no aprendizado escolar e na minha forma de me portar.
+                            Era o período de aprender os fundamentos, criar vínculo com o time e
+                            entender que o jogo também podia ser um lugar de calma — não só de
+                            cobrança.
                         </p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. Clubes por onde passei -->
-        <section class="secao-clubes">
-            <div class="container">
-                <h2 class="titulo-clubes">Clubes por Onde Passei</h2>
+        <!-- Capítulo 03 -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="split">
+                    <div class="split__media split__media--portrait" data-reveal>
+                        <img src="./assets/imgs/ginasio-antigo.jpg" alt="Interior de um ginásio de basquete antigo"
+                            loading="lazy">
+                        <span class="split__index">03</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">Capítulo 03</p>
+                        <h2>A virada no Paulistano</h2>
+                        <p>
+                            A situação ficou tensa logo na primeira semana. O técnico ameaçou cortar
+                            meu contrato se eu não fosse ao nutricionista e não melhorasse meu físico
+                            e minhas habilidades.
+                        </p>
+                        <p>
+                            Percebi que não era brincadeira e me esforcei para acompanhar o ritmo,
+                            até conseguir o preparo adequado. Nesse processo, descobri que amava o
+                            basquete — e a prática do esporte se tornou o meu grande refúgio e o meu
+                            distanciamento do mundo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                <div class="lista-clubes">
+        <!-- Capítulo 04 -->
+        <section class="section section--paper-alt">
+            <div class="wrap">
+                <div class="split split--reverse">
+                    <div class="split__media" data-reveal>
+                        <img src="./assets/imgs/quadra-comunidade.jpg"
+                            alt="Quadra de basquete comunitária vista de cima" loading="lazy">
+                        <span class="split__index">04</span>
+                    </div>
+                    <div class="split__body" data-reveal data-delay="80">
+                        <p class="eyebrow">Capítulo 04</p>
+                        <h2>O que o jogo me devolveu</h2>
+                        <p>
+                            O basquete me ajudou no autorreconhecimento, a descobrir como eu me
+                            enxergava e a definir a minha identidade. Também me auxiliou a perder
+                            a timidez e a superar minha dificuldade de comunicação, já que eu
+                            precisava interagir o tempo todo com o time.
+                        </p>
+                        <p>
+                            Foi ali que percebi que eu ditava grande parte das emoções da equipe:
+                            a forma como eu me expressava influenciava os outros a sentirem o mesmo.
+                            Por isso, sempre tentava demonstrar confiança e alegria para deixar um
+                            ambiente ríspido um pouco mais leve.
+                        </p>
+                        <p>
+                            O basquete sempre me ajudou a virar a página. Quando perdi meu avô, tive
+                            muita dificuldade de aceitação. No dia seguinte, fui jogar em um parque,
+                            o que me ajudou a aliviar a dor e a seguir em frente. O esporte também
+                            melhorou minha alimentação, minha coordenação motora e meu foco,
+                            ajudando no aprendizado escolar e na minha forma de me portar.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                    <div class="clube">
+        <!-- Citação -->
+        <section class="quote-band">
+            <div class="quote-band__bg">
+                <img src="./assets/imgs/cesta-sunset.jpg" alt="Cesta de basquete iluminada pelo sol" loading="lazy">
+            </div>
+            <div class="wrap" data-reveal>
+                <p class="eyebrow">Uma frase que ficou</p>
+                <blockquote>“O basquete sempre me ajudou a virar a <em>página</em>.”</blockquote>
+                <cite>Minha história com o basquete</cite>
+            </div>
+        </section>
+
+        <!-- Clubes -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">A trajetória</p>
+                        <h2>Clubes por onde passei</h2>
+                    </div>
+                    <p>
+                        Dois lugares, duas fases. Cada um deixou uma marca diferente
+                        na forma como eu jogo e vejo o esporte.
+                    </p>
+                </div>
+
+                <div class="clubs">
+                    <article class="club" data-reveal>
                         <img src="./assets/imgs/instituto-superacao.ico" alt="Escudo do Instituto Superação">
-                        <h3>Instituto Superação</h3>
-                        <p class="periodo">2020 - 2022</p>
-                        <p>Onde aprendi os fundamentos do basquete e o valor da disciplina em equipe.</p>
-                    </div>
+                        <div>
+                            <h3>Instituto Superação</h3>
+                            <p class="periodo">2020 — 2022</p>
+                            <p>
+                                Onde aprendi os fundamentos do basquete e o valor da disciplina
+                                em equipe, longe da pressão máxima de competitividade.
+                            </p>
+                        </div>
+                    </article>
 
-                    <div class="clube">
-                        <img src="./assets/imgs/paulistano-logo.svg" alt="Escudo do Clube Paulistano">
-                        <h3>Clube Atlético Paulistano</h3>
-                        <p class="periodo">2022 - 2024</p>
-                        <p>Superei desafios físicos e técnicos até conquistar minha vaga como titular.</p>
-                    </div>
-
-                   
-
+                    <article class="club" data-reveal data-delay="80">
+                        <img src="./assets/imgs/paulistano-logo.svg" alt="Escudo do Clube Atlético Paulistano">
+                        <div>
+                            <h3>Clube Atlético Paulistano</h3>
+                            <p class="periodo">2022 — 2024</p>
+                            <p>
+                                Peneira, adaptação física e técnica, muita cobrança e a conquista
+                                da titularidade antes da minha saída.
+                            </p>
+                        </div>
+                    </article>
                 </div>
+
+                <p class="credits-note" data-reveal>
+                    Durante a formação, também treinei no Colégio Santo Américo, um espaço
+                    importante para os primeiros passos no basquete federado.
+                </p>
             </div>
         </section>
 
-        <!-- 4. Lições que o basquete me ensinou -->
-        <section class="secao-texto">
-            <div class="container">
-                <div class="bloco">
-                    <img src="./assets/imgs/alta-performance.jpg" alt="Equipe unida no basquete">
-                    <div class="bloco-texto">
-                        <h2>Lições que o Basquete Me Ensinou</h2>
-                        <ul class="licoes">
-                            <li><b>Disciplina:</b> Acordar cedo e treinar mesmo nos dias difíceis.</li>
-                            <li><b>Trabalho em equipe:</b> O sucesso vem de jogar junto, não sozinho.</li>
-                            <li><b>Resiliência:</b> Errar faz parte, o importante é levantar e tentar de novo.</li>
-                            <li><b>Foco:</b> No basquete e na vida, mirar no alvo faz toda a diferença.</li>
-                        </ul>
-                        <p>
-                            <a href="historia_basquete.html" class="link-destaque">&laquo; Conheça a história do basquete</a>
-
+        <!-- Lições -->
+        <section class="section section--paper-alt">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">O que ficou</p>
+                        <h2>Lições que o basquete me ensinou</h2>
                     </div>
+                    <p>
+                        Quatro coisas que continuam comigo dentro e fora da quadra.
+                    </p>
+                </div>
+
+                <div class="lessons" data-reveal>
+                    <article class="lesson">
+                        <span class="lesson__num">01</span>
+                        <h3>Disciplina</h3>
+                        <p>Acordar cedo e treinar mesmo nos dias difíceis.</p>
+                    </article>
+
+                    <article class="lesson">
+                        <span class="lesson__num">02</span>
+                        <h3>Trabalho em equipe</h3>
+                        <p>O sucesso vem de jogar junto, não sozinho.</p>
+                    </article>
+
+                    <article class="lesson">
+                        <span class="lesson__num">03</span>
+                        <h3>Resiliência</h3>
+                        <p>Errar faz parte. O importante é levantar e tentar de novo.</p>
+                    </article>
+
+                    <article class="lesson">
+                        <span class="lesson__num">04</span>
+                        <h3>Foco</h3>
+                        <p>No basquete e na vida, mirar no alvo faz toda a diferença.</p>
+                    </article>
+                </div>
+
+                <div class="actions-center" data-reveal>
+                    <a class="btn btn--ink" href="historia_basquete.html">
+                        Conhecer a história do basquete <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="btn btn--ghost btn--light-on-paper" href="lenda_michael_jordan.html">Ver as lendas</a>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- ========== RODAPÉ ========== -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Meu Mundo NBA. Todos os direitos reservados. Projeto institucional acadêmico.</p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                        <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="52" height="52">
+                        <span class="brand__name">Meu Mundo <b>NBA</b></span>
+                    </a>
+                    <p>
+                        Um projeto acadêmico sobre basquete, cultura e histórias
+                        que atravessam gerações.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Navegue</h3>
+                    <a href="historia_basquete.html">História do basquete</a>
+                    <a href="minha_vida_basquete.html">Minha história</a>
+                    <a href="lenda_michael_jordan.html">Michael Jordan</a>
+                    <a href="lenda_kobe_bryant.html">Kobe Bryant</a>
+                    <a href="lenda_lebron_james.html">LeBron James</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Projeto</h3>
+                    <a href="votacao.html">Votação</a>
+                    <a href="simulador.html">Desafio de arremesso</a>
+                    <a href="login.html">Entrar</a>
+                    <a href="cadastro.html">Criar conta</a>
+                    <a href="creditos.html">Créditos das imagens</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Meu Mundo NBA. Projeto acadêmico SPTech.</p>
+                <p>Feito com basquete, não com atalhos.</p>
+            </div>
         </div>
     </footer>
 
+    <script src="./js/site.js"></script>
 </body>
 
 </html>

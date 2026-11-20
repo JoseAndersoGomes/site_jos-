@@ -4,173 +4,359 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LeBron James | Lendas do Basquete</title>
+    <meta name="description" content="LeBron James: a história, os títulos, os recordes e o impacto social do maior pontuador da história da NBA.">
+    <title>LeBron James — Lendas do basquete | Meu Mundo NBA</title>
 
-    <link rel="stylesheet" href="./css/estilo.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="./css/site.css">
     <link rel="icon" href="./assets/imgs/nba-oficial.png">
-
-    <style>
-        .lenda-topo {
-            text-align: center;
-            padding: 30px 0;
-        }
-
-        .lenda-topo img {
-            width: 300px;
-            border: 3px solid #ff6b00;
-        }
-
-        .lenda-topo h2 {
-            color: #ff6b00;
-            font-size: 2rem;
-            margin-bottom: 5px;
-        }
-
-        .lenda-topo p {
-            line-height: 1.6;
-        }
-
-        .lenda-bloco {
-            background-color: #1c2541;
-            border: 3px solid #0077b6;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .lenda-bloco h2,
-        .lenda-bloco h3 {
-            color: #ff6b00;
-            margin-top: 0;
-        }
-
-        .lenda-bloco p,
-        .lenda-bloco li {
-            line-height: 1.6;
-        }
-
-        .licao {
-            background-color: #111111;
-            border: 3px solid #ff6b00;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .licao h2 {
-            color: #ff6b00;
-            margin-top: 0;
-        }
-
-        .licao p {
-            font-style: italic;
-            line-height: 1.6;
-        }
-
-        .licao .assinatura {
-            color: #ffd166;
-            font-style: normal;
-            font-weight: bold;
-        }
-    </style>
 </head>
 
 <body>
 
-    <div class="header">
-        <div class="container">
-            <div class="começo">
-                <a href="index.html">
-                    <img src="./assets/imgs/nba-oficial.png" alt="Logo NBA" class="logo-nba">
-                </a>
+    <header class="site-header" data-header>
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="40" height="40">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
 
-                <h1 class="titulo-nba">
-                    <span class="texto-azul">LENDAS DO</span>
-                    <span class="texto-vermelho">BASQUETE</span>
-                </h1>
+            <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="historia_basquete.html">História</a>
+                <a href="minha_vida_basquete.html">Minha história</a>
+                <a href="lenda_lebron_james.html" aria-current="page">Lendas</a>
+                <a href="simulador.html">Desafio</a>
+            </nav>
 
-                <nav class="menu">
-                    <a href="index.html">Início</a> |
-                    <a href="historia_basquete.html">História do Basquete</a>
+            <div class="site-header__actions">
+                <a class="btn btn--orange btn--sm" href="votacao.html">Votar</a>
+                <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="siteNav"
+                    aria-expanded="false" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="legend-hero">
+            <div class="legend-hero__media">
+                <img src="./assets/imgs/lebron-james.jpg" alt="LeBron James em ação pelo Los Angeles Lakers"
+                    fetchpriority="high">
+            </div>
+
+            <div class="legend-hero__content wrap">
+                <nav class="breadcrumb" aria-label="Você está aqui">
+                    <a href="index.html">Início</a>
+                    <span>/</span>
+                    <a href="lenda_lebron_james.html">Lendas</a>
+                    <span>/</span>
+                    <span>LeBron James</span>
                 </nav>
-            </div>
-        </div>
-    </div>
-
-    <div class="lenda-topo">
-        <div class="container">
-            <img src="./assets/imgs/lebron-james.jpg" alt="LeBron James em quadra">
-            <h2>LeBron James</h2>
-            <p>"King James" | "The Chosen One"</p>
-            <p><strong>Nascimento:</strong> 30 de dezembro de 1984, Akron (EUA)</p>
-            <p><strong>Posição:</strong> Ala</p>
-            <p><strong>Times:</strong> Cleveland Cavaliers, Miami Heat e Los Angeles Lakers</p>
-            <p><strong>Altura:</strong> 2,06 m</p>
-        </div>
-    </div>
-
-    <div class="secao-texto">
-        <div class="container">
-            <div class="lenda-bloco">
-                <h2>A História de LeBron James</h2>
-                <p>
-                    LeBron Raymone James nasceu em Akron, no Ohio, e foi criado pela mãe, Gloria, em uma realidade de muitas dificuldades. Ainda no colégio, em Saint Vincent-Saint Mary, chamou a atenção do país inteiro e ganhou o apelido de "The Chosen One". Em 2003, foi escolhido como a primeira escolha do Draft pelo Cleveland Cavaliers, sua cidade natal.
-                </p>
-                <p>
-                    Novato do Ano em 2004, levou os Cavaliers às Finais em 2007. Em 2010, transferiu-se para o Miami Heat, onde conquistou dois títulos consecutivos (2012 e 2013) e dois prêmios de MVP das Finais. Voltou a Cleveland em 2014 e, em 2016, protagonizou uma das maiores viradas da história: os Cavaliers superaram uma desvantagem de 1 a 3 nas Finais contra o Golden State Warriors e encerraram um jejum de 52 anos da cidade.
-                </p>
-                <p>
-                    Em 2018, juntou-se ao Los Angeles Lakers e conquistou o quarto título da carreira em 2020. Em 7 de fevereiro de 2023, superou Kareem Abdul-Jabbar e se tornou o maior pontuador da história da NBA. Em março de 2024, ultrapassou a marca dos 40.000 pontos. Fora das quadras, criou a I Promise School, em Akron, e se consolidou como uma das maiores vozes sociais do esporte.
+                <p class="eyebrow">Lendas do basquete</p>
+                <p class="legend-hero__alias">“King James” · “The Chosen One”</p>
+                <h1>LeBron<br>James</h1>
+                <p class="legend-hero__deck">
+                    Quatro títulos, o recorde de pontos e uma voz que vai
+                    muito além da quadra.
                 </p>
             </div>
-        </div>
-    </div>
 
-    <div class="secao-texto">
-        <div class="container">
-            <div class="lenda-bloco">
-                <h3>Títulos</h3>
-                <ul>
-                    <li>4 títulos da NBA (2012, 2013, 2016 e 2020)</li>
-                    <li>4 vezes MVP das Finais</li>
-                    <li>4 vezes MVP da temporada regular</li>
-                    <li>Maior número de seleções para o All-Star Game da história</li>
-                    <li>3 vezes MVP do All-Star Game</li>
-                    <li>1 título de cestinha da NBA (2008)</li>
-                    <li>3 medalhas de ouro olímpicas (2008, 2012 e 2024)</li>
-                    <li>Novato do Ano (2004) e campeão da NBA Cup (2023)</li>
-                </ul>
+            <span class="legend-hero__number" aria-hidden="true">6</span>
+        </section>
+
+        <!-- Ficha rápida -->
+        <section class="facts-section" aria-label="Ficha rápida de LeBron James">
+            <div class="wrap facts">
+                <div class="fact">
+                    <span class="fact__label">Nascimento</span>
+                    <span class="fact__value">30 dez 1984 · Akron, EUA</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Posição</span>
+                    <span class="fact__value">Ala</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Times</span>
+                    <span class="fact__value">Cleveland · Miami · Lakers</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Altura</span>
+                    <span class="fact__value">2,06 m</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Draft</span>
+                    <span class="fact__value">1ª escolha em 2003</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- História -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="legend-story">
+                    <div class="prose" data-reveal>
+                        <p class="eyebrow">A história</p>
+                        <h2>De Akron para a história</h2>
+                        <p>
+                            LeBron Raymone James nasceu em Akron, no Ohio, e foi criado pela mãe,
+                            Gloria, em uma realidade de muitas dificuldades. Ainda no colégio, em
+                            Saint Vincent-Saint Mary, chamou a atenção do país inteiro e ganhou o
+                            apelido de <strong>“The Chosen One”</strong>.
+                        </p>
+                        <p>
+                            Em <strong>2003</strong>, foi escolhido como a primeira escolha do Draft
+                            pelo Cleveland Cavaliers, sua cidade natal. Novato do Ano em 2004,
+                            levou os Cavaliers às Finais em 2007.
+                        </p>
+                        <p>
+                            Em 2010, transferiu-se para o Miami Heat, onde conquistou dois títulos
+                            consecutivos (<strong>2012 e 2013</strong>) e dois prêmios de MVP das
+                            Finais. Voltou a Cleveland em 2014 e, em 2016, protagonizou uma das
+                            maiores viradas da história: os Cavaliers superaram uma desvantagem de
+                            1 a 3 nas Finais contra o Golden State Warriors e encerraram um jejum
+                            de 52 anos da cidade.
+                        </p>
+                        <p>
+                            Em 2018, juntou-se ao Los Angeles Lakers e conquistou o quarto título
+                            da carreira em <strong>2020</strong>. Em 7 de fevereiro de 2023, superou
+                            Kareem Abdul-Jabbar e se tornou o maior pontuador da história da NBA.
+                            Em março de 2024, ultrapassou a marca dos <strong>40.000 pontos</strong>.
+                        </p>
+                        <p>
+                            Fora das quadras, criou a <strong>I Promise School</strong>, em Akron,
+                            e se consolidou como uma das maiores vozes sociais do esporte.
+                        </p>
+                    </div>
+
+                    <aside class="legend-aside" data-reveal data-delay="100">
+                        <p class="legend-aside__label">A plataforma</p>
+                        <p class="legend-aside__quote">Vencer sem esquecer de onde veio.</p>
+                        <p class="legend-aside__note">
+                            A I Promise School, em Akron, é uma das formas que LeBron encontrou
+                            de transformar o sucesso esportivo em oportunidade para outras pessoas.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Números -->
+        <section class="section section--ink">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Números</p>
+                        <h2>O que os dados contam</h2>
+                    </div>
+                    <p>
+                        Longevidade, consistência e um recorde que parecia impossível
+                        de alcançar.
+                    </p>
+                </div>
+
+                <div class="legend-stats" data-reveal>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">4</span>
+                        <span class="legend-stat__label">títulos da NBA</span>
+                    </div>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">4</span>
+                        <span class="legend-stat__label">MVP das Finais</span>
+                    </div>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">4</span>
+                        <span class="legend-stat__label">MVP da temporada regular</span>
+                    </div>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">40.000+</span>
+                        <span class="legend-stat__label">pontos na carreira</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Títulos e recordes -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="achievements">
+                    <div data-reveal>
+                        <h2>Títulos</h2>
+                        <ul class="check-list">
+                            <li>4 títulos da NBA (2012, 2013, 2016 e 2020)</li>
+                            <li>4 vezes MVP das Finais</li>
+                            <li>4 vezes MVP da temporada regular</li>
+                            <li>Maior número de seleções para o All-Star Game da história</li>
+                            <li>3 vezes MVP do All-Star Game</li>
+                            <li>1 título de cestinha da NBA (2008)</li>
+                            <li>3 medalhas de ouro olímpicas (2008, 2012 e 2024)</li>
+                            <li>Novato do Ano (2004) e campeão da NBA Cup (2023)</li>
+                        </ul>
+                    </div>
+
+                    <div data-reveal data-delay="100">
+                        <h2>Recordes</h2>
+                        <ul class="check-list">
+                            <li>Maior pontuador da história da NBA, com mais de 40.000 pontos</li>
+                            <li>Único jogador com 40.000 pontos, 10.000 rebotes e 10.000 assistências</li>
+                            <li>Maior pontuador da história dos playoffs</li>
+                            <li>20 temporadas consecutivas com média superior a 25 pontos</li>
+                            <li>Mais partidas de playoffs disputadas na história</li>
+                            <li>Primeiro time a virar uma final de 1 a 3, em 2016</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Linha do tempo -->
+        <section class="section section--paper-alt">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Linha do tempo</p>
+                        <h2>Duas décadas no topo</h2>
+                    </div>
+                    <p>
+                        Do primeiro contrato profissional ao recorde de pontuação.
+                    </p>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2003</span>
+                        <div class="timeline__body">
+                            <h3>O Draft</h3>
+                            <p>É escolhido como a primeira pick pelo Cleveland Cavaliers, sua cidade natal.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2004</span>
+                        <div class="timeline__body">
+                            <h3>Novato do Ano</h3>
+                            <p>Começa a carreira profissional como um dos jovens mais promissores da liga.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2007</span>
+                        <div class="timeline__body">
+                            <h3>Primeira final</h3>
+                            <p>Leva os Cavaliers às Finais da NBA e confirma o salto de promessa a protagonista.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2012–13</span>
+                        <div class="timeline__body">
+                            <h3>O bicampeonato em Miami</h3>
+                            <p>Conquista dois títulos consecutivos com o Miami Heat e dois MVPs das Finais.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2016</span>
+                        <div class="timeline__body">
+                            <h3>A virada de 1 a 3</h3>
+                            <p>Comanda a maior virada das Finais e encerra o jejum de 52 anos de Cleveland.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2020</span>
+                        <div class="timeline__body">
+                            <h3>O quarto título</h3>
+                            <p>Vence a NBA pelo Los Angeles Lakers e conquista o quarto MVP das Finais.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2023</span>
+                        <div class="timeline__body">
+                            <h3>Maior pontuador da história</h3>
+                            <p>Supera Kareem Abdul-Jabbar e se torna o maior pontuador da história da NBA.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2024</span>
+                        <div class="timeline__body">
+                            <h3>40.000 pontos</h3>
+                            <p>Ultrapassa a marca dos 40.000 pontos e amplia um recorde que segue em movimento.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Citação -->
+        <section class="legend-quote">
+            <div class="wrap" data-reveal>
+                <p class="eyebrow">A lição que LeBron transmite</p>
+                <blockquote>
+                    “Você precisa ser capaz de aceitar o fracasso para se tornar melhor.
+                    Eu uso a minha plataforma para inspirar pessoas e mostrar que é possível
+                    vencer sem esquecer de onde você <em>veio</em>.”
+                </blockquote>
+                <p class="legend-quote__note">
+                    Disciplina, consistência e responsabilidade social: grandeza é usar o sucesso
+                    para transformar a vida de outras pessoas.
+                </p>
+            </div>
+        </section>
+
+        <!-- Próxima lenda -->
+        <section class="next-legend">
+            <div class="wrap">
+                <a href="lenda_michael_jordan.html">
+                    <div>
+                        <span>Volte ao começo</span>
+                        <strong>Michael Jordan</strong>
+                    </div>
+                    <span class="next-legend__arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                        <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="52" height="52">
+                        <span class="brand__name">Meu Mundo <b>NBA</b></span>
+                    </a>
+                    <p>
+                        Um projeto acadêmico sobre basquete, cultura e histórias
+                        que atravessam gerações.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Navegue</h3>
+                    <a href="historia_basquete.html">História do basquete</a>
+                    <a href="minha_vida_basquete.html">Minha história</a>
+                    <a href="lenda_michael_jordan.html">Michael Jordan</a>
+                    <a href="lenda_kobe_bryant.html">Kobe Bryant</a>
+                    <a href="lenda_lebron_james.html">LeBron James</a>
+                </div>
+
+              
             </div>
 
-            <div class="lenda-bloco">
-                <h3>Recordes</h3>
-                <ul>
-                    <li>Maior pontuador da história da NBA, com mais de 40.000 pontos</li>
-                    <li>Único jogador com 40.000 pontos, 10.000 rebotes e 10.000 assistências</li>
-                    <li>Maior pontuador da história dos playoffs</li>
-                    <li>20 temporadas consecutivas com média superior a 25 pontos</li>
-                    <li>Mais partidas de playoffs disputadas na história</li>
-                    <li>Primeiro time a virar uma final de 1 a 3, em 2016</li>
-                </ul>
+            <div class="footer-bottom">
+                
             </div>
         </div>
-    </div>
+    </footer>
 
-    <div class="container">
-        <div class="licao">
-            <h2>A Lição que LeBron Transmite</h2>
-            <p>
-                "Você precisa ser capaz de aceitar o fracasso para se tornar melhor. Eu uso a minha plataforma para inspirar pessoas e mostrar que é possível vencer sem esquecer de onde você veio."
-            </p>
-            <p class="assinatura">Disciplina, consistência e responsabilidade social: grandeza é usar o sucesso para transformar a vida de outras pessoas.</p>
-        </div>
-    </div>
-
-    <div class="footer">
-        <div class="container">
-            <p>&copy; 2026 Meu Mundo NBA. Todos os direitos reservados.</p>
-        </div>
-    </div>
-
+    <script src="./js/site.js"></script>
 </body>
 
 </html>

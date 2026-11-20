@@ -4,169 +4,337 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michael Jordan | Lendas do Basquete</title>
+    <meta name="description" content="Michael Jordan: a história, os títulos, os recordes e a lição de persistência do maior ícone do basquete.">
+    <title>Michael Jordan — Lendas do basquete | Meu Mundo NBA</title>
 
-    <link rel="stylesheet" href="./css/estilo.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="./css/site.css">
     <link rel="icon" href="./assets/imgs/nba-oficial.png">
-
-    <style>
-        .lenda-topo {
-            text-align: center;
-            padding: 30px 0;
-        }
-
-        .lenda-topo img {
-            width: 300px;
-            border: 3px solid #ff6b00;
-        }
-
-        .lenda-topo h2 {
-            color: #ff6b00;
-            font-size: 2rem;
-            margin-bottom: 5px;
-        }
-
-        .lenda-topo p {
-            line-height: 1.6;
-        }
-
-        .lenda-bloco {
-            background-color: #1c2541;
-            border: 3px solid #0077b6;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .lenda-bloco h2,
-        .lenda-bloco h3 {
-            color: #ff6b00;
-            margin-top: 0;
-        }
-
-        .lenda-bloco p,
-        .lenda-bloco li {
-            line-height: 1.6;
-        }
-
-        .licao {
-            background-color: #111111;
-            border: 3px solid #ff6b00;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .licao h2 {
-            color: #ff6b00;
-            margin-top: 0;
-        }
-
-        .licao p {
-            font-style: italic;
-            line-height: 1.6;
-        }
-
-        .licao .assinatura {
-            color: #ffd166;
-            font-style: normal;
-            font-weight: bold;
-        }
-    </style>
 </head>
 
 <body>
 
-    <div class="header">
-        <div class="container">
-            <div class="começo">
-                <a href="index.html">
-                    <img src="./assets/imgs/nba-oficial.png" alt="Logo NBA" class="logo-nba">
-                </a>
+    <header class="site-header" data-header>
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="40" height="40">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
 
-                <h1 class="titulo-nba">
-                    <span class="texto-azul">LENDAS DO</span>
-                    <span class="texto-vermelho">BASQUETE</span>
-                </h1>
+            <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="historia_basquete.html">História</a>
+                <a href="minha_vida_basquete.html">Minha história</a>
+                <a href="lenda_michael_jordan.html" aria-current="page">Lendas</a>
+                <a href="simulador.html">Desafio</a>
+            </nav>
 
-                <nav class="menu">
-                    <a href="index.html">Início</a> |
-                    <a href="historia_basquete.html">História do Basquete</a>
+            <div class="site-header__actions">
+                <a class="btn btn--orange btn--sm" href="votacao.html">Votar</a>
+                <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="siteNav"
+                    aria-expanded="false" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="legend-hero">
+            <div class="legend-hero__media">
+                <img src="./assets/imgs/michael-jordan.jpg" alt="Michael Jordan em ação pelo Chicago Bulls"
+                    fetchpriority="high">
+            </div>
+
+            <div class="legend-hero__content wrap">
+                <nav class="breadcrumb" aria-label="Você está aqui">
+                    <a href="index.html">Início</a>
+                    <span>/</span>
+                    <a href="lenda_michael_jordan.html">Lendas</a>
+                    <span>/</span>
+                    <span>Michael Jordan</span>
                 </nav>
-            </div>
-        </div>
-    </div>
-
-    <div class="lenda-topo">
-        <div class="container">
-            <img src="./assets/imgs/michael-jordan.jpg" alt="Michael Jordan em quadra">
-            <h2>Michael Jordan</h2>
-            <p>"Air Jordan" | "MJ"</p>
-            <p><strong>Nascimento:</strong> 17 de fevereiro de 1963, Brooklyn (EUA)</p>
-            <p><strong>Posição:</strong> Ala-armador</p>
-            <p><strong>Times:</strong> Chicago Bulls (1984-1993, 1995-1998) e Washington Wizards (2001-2003)</p>
-            <p><strong>Altura:</strong> 1,98 m</p>
-        </div>
-    </div>
-
-    <div class="secao-texto">
-        <div class="container">
-            <div class="lenda-bloco">
-                <h2>A História de Michael Jordan</h2>
-                <p>
-                    Michael Jeffrey Jordan nasceu em Nova York e cresceu em Wilmington, na Carolina do Norte. Quando adolescente, foi cortado do time da escola, e esse episódio se tornou o combustível de uma obsessão: treinar mais do que qualquer outro jogador. Na Universidade da Carolina do Norte, conquistou o título da NCAA em 1982 e marcou a cesta da vitória na final.
-                </p>
-                <p>
-                    Em 1984, foi escolhido pelo Chicago Bulls na terceira posição do Draft e transformou o basquete com seu jogo aéreo, a precisão dos arremessos e uma competitividade implacável. Depois de três títulos consecutivos (1991, 1992 e 1993), afastou-se das quadras e tentou a carreira no beisebol. Voltou em 1995 e comandou os Bulls em mais três títulos (1996, 1997 e 1998), encerrando a dinastia com o inesquecível "Last Shot". Despediu-se da NBA em 2003, no Washington Wizards, e se tornou um dos maiores ícones da história do esporte.
+                <p class="eyebrow">Lendas do basquete</p>
+                <p class="legend-hero__alias">“Air Jordan” · “MJ”</p>
+                <h1>Michael<br>Jordan</h1>
+                <p class="legend-hero__deck">
+                    Seis títulos, duas dinastias e uma competitividade que redefiniu
+                    o que significava ser o melhor.
                 </p>
             </div>
-        </div>
-    </div>
 
-    <div class="secao-texto">
-        <div class="container">
-            <div class="lenda-bloco">
-                <h3>Títulos</h3>
-                <ul>
-                    <li>6 títulos da NBA (1991, 1992, 1993, 1996, 1997 e 1998)</li>
-                    <li>6 vezes MVP das Finais</li>
-                    <li>5 vezes MVP da temporada regular</li>
-                    <li>14 seleções para o All-Star Game</li>
-                    <li>10 títulos de cestinha da NBA</li>
-                    <li>2 medalhas de ouro olímpicas (1984 e 1992)</li>
-                    <li>Novato do Ano (1985) e Melhor Defensor (1988)</li>
-                </ul>
+            <span class="legend-hero__number" aria-hidden="true">23</span>
+        </section>
+
+        <!-- Ficha rápida -->
+        <section class="facts-section" aria-label="Ficha rápida de Michael Jordan">
+            <div class="wrap facts">
+                <div class="fact">
+                    <span class="fact__label">Nascimento</span>
+                    <span class="fact__value">17 fev 1963 · Brooklyn, EUA</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Posição</span>
+                    <span class="fact__value">Ala-armador</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Times</span>
+                    <span class="fact__value">Chicago Bulls · Washington Wizards</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Altura</span>
+                    <span class="fact__value">1,98 m</span>
+                </div>
+                <div class="fact">
+                    <span class="fact__label">Draft</span>
+                    <span class="fact__value">3ª escolha em 1984</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- História -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="legend-story">
+                    <div class="prose" data-reveal>
+                        <p class="eyebrow">A história</p>
+                        <h2>O corte que virou combustível</h2>
+                        <p>
+                            Michael Jeffrey Jordan nasceu em Nova York e cresceu em Wilmington,
+                            na Carolina do Norte. Quando adolescente, foi cortado do time da escola.
+                            O episódio se tornou o combustível de uma obsessão: treinar mais do que
+                            qualquer outro jogador.
+                        </p>
+                        <p>
+                            Na Universidade da Carolina do Norte, conquistou o título da NCAA em
+                            <strong>1982</strong> e marcou a cesta da vitória na final. Dois anos depois,
+                            foi escolhido pelo Chicago Bulls na terceira posição do Draft.
+                        </p>
+                        <p>
+                            Em Chicago, transformou o basquete com seu jogo aéreo, a precisão dos
+                            arremessos e uma competitividade implacável. Depois de três títulos
+                            consecutivos — <strong>1991, 1992 e 1993</strong> —, afastou-se das
+                            quadras e tentou a carreira no beisebol.
+                        </p>
+                        <p>
+                            Voltou em 1995 e comandou os Bulls em mais três títulos
+                            (<strong>1996, 1997 e 1998</strong>), encerrando a dinastia com o
+                            inesquecível “Last Shot”. Despediu-se da NBA em 2003, no Washington
+                            Wizards, e se tornou um dos maiores ícones da história do esporte.
+                        </p>
+                    </div>
+
+                    <aside class="legend-aside" data-reveal data-delay="100">
+                        <img src="./assets/imgs/jordan-retrato.jpg"
+                            alt="Michael Jordan driblando com a bola do Chicago Bulls" loading="lazy">
+                        <p class="legend-aside__label">O método</p>
+                        <p class="legend-aside__quote">Treinar mais do que qualquer outro jogador.</p>
+                        <p class="legend-aside__note">
+                            O corte no time da escola não encerrou a carreira. Virou o ponto de
+                            partida de uma das maiores obsessões por evolução que o esporte já viu.
+                        </p>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Números -->
+        <section class="section section--ink">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Números</p>
+                        <h2>O que os dados contam</h2>
+                    </div>
+                    <p>
+                        Títulos, prêmios e uma média de pontos que segue no topo da história da NBA.
+                    </p>
+                </div>
+
+                <div class="legend-stats" data-reveal>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">6</span>
+                        <span class="legend-stat__label">títulos da NBA</span>
+                    </div>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">6</span>
+                        <span class="legend-stat__label">MVP das Finais</span>
+                    </div>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">5</span>
+                        <span class="legend-stat__label">MVP da temporada regular</span>
+                    </div>
+                    <div class="legend-stat">
+                        <span class="legend-stat__num">30,12</span>
+                        <span class="legend-stat__label">média de pontos por jogo na carreira</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Títulos e recordes -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="achievements">
+                    <div data-reveal>
+                        <h2>Títulos</h2>
+                        <ul class="check-list">
+                            <li>6 títulos da NBA (1991, 1992, 1993, 1996, 1997 e 1998)</li>
+                            <li>6 vezes MVP das Finais</li>
+                            <li>5 vezes MVP da temporada regular</li>
+                            <li>14 seleções para o All-Star Game</li>
+                            <li>10 títulos de cestinha da NBA</li>
+                            <li>2 medalhas de ouro olímpicas (1984 e 1992)</li>
+                            <li>Novato do Ano (1985) e Melhor Defensor (1988)</li>
+                        </ul>
+                    </div>
+
+                    <div data-reveal data-delay="100">
+                        <h2>Recordes</h2>
+                        <ul class="check-list">
+                            <li>Maior média de pontos da história da NBA: 30,12 por jogo</li>
+                            <li>Recordista de títulos de cestinha (10)</li>
+                            <li>63 pontos em um jogo de playoffs contra o Boston Celtics (1986)</li>
+                            <li>8 jogos de playoffs com 50 ou mais pontos</li>
+                            <li>38 pontos no lendário “Flu Game” das Finais de 1997</li>
+                            <li>6 MVPs das Finais, recorde da liga</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Linha do tempo -->
+        <section class="section section--paper-alt">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Linha do tempo</p>
+                        <h2>Os capítulos de uma dinastia</h2>
+                    </div>
+                    <p>
+                        Da cesta da NCAA ao último arremesso com a camisa dos Bulls.
+                    </p>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1982</span>
+                        <div class="timeline__body">
+                            <h3>O título da NCAA</h3>
+                            <p>Na Carolina do Norte, marca a cesta da vitória na final e começa a construir a reputação de jogador decisivo.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1984</span>
+                        <div class="timeline__body">
+                            <h3>O Draft</h3>
+                            <p>É escolhido pelo Chicago Bulls na terceira posição. No mesmo ano, conquista o ouro olímpico com os Estados Unidos.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1991–93</span>
+                        <div class="timeline__body">
+                            <h3>O primeiro tricampeonato</h3>
+                            <p>Os Bulls vencem três títulos consecutivos e Jordan se consolida como o melhor jogador da liga.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1995</span>
+                        <div class="timeline__body">
+                            <h3>O retorno</h3>
+                            <p>Depois da passagem pelo beisebol, volta às quadras e recoloca o Chicago Bulls na disputa pelo título.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">1996–98</span>
+                        <div class="timeline__body">
+                            <h3>A segunda dinastia</h3>
+                            <p>Mais três títulos consecutivos, encerrados com o “Last Shot” nas Finais de 1998.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline__item" data-reveal>
+                        <span class="timeline__year">2003</span>
+                        <div class="timeline__body">
+                            <h3>A despedida</h3>
+                            <p>Encerra a carreira no Washington Wizards e deixa as quadras como um dos maiores ícones da história do esporte.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Citação -->
+        <section class="legend-quote">
+            <div class="wrap" data-reveal>
+                <p class="eyebrow">A lição que Jordan transmite</p>
+                <blockquote>
+                    “Eu errei mais de 9.000 arremessos na carreira, perdi quase 300 jogos
+                    e 26 vezes fui escolhido para o arremesso da vitória e falhei.
+                    Fracassei várias e várias vezes. E é por isso que eu tenho <em>sucesso</em>.”
+                </blockquote>
+                <p class="legend-quote__note">
+                    Persistência, trabalho duro e coragem para tentar de novo:
+                    o fracasso é apenas parte do caminho.
+                </p>
+            </div>
+        </section>
+
+        <!-- Próxima lenda -->
+        <section class="next-legend">
+            <div class="wrap">
+                <a href="lenda_kobe_bryant.html">
+                    <div>
+                        <span>Próxima lenda</span>
+                        <strong>Kobe Bryant</strong>
+                    </div>
+                    <span class="next-legend__arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                        <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="52" height="52">
+                        <span class="brand__name">Meu Mundo <b>NBA</b></span>
+                    </a>
+                    <p>
+                        Um projeto acadêmico sobre basquete, cultura e histórias
+                        que atravessam gerações.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Navegue</h3>
+                    <a href="historia_basquete.html">História do basquete</a>
+                    <a href="minha_vida_basquete.html">Minha história</a>
+                    <a href="lenda_michael_jordan.html">Michael Jordan</a>
+                    <a href="lenda_kobe_bryant.html">Kobe Bryant</a>
+                    <a href="lenda_lebron_james.html">LeBron James</a>
+                </div>
+
+      
             </div>
 
-            <div class="lenda-bloco">
-                <h3>Recordes</h3>
-                <ul>
-                    <li>Maior média de pontos da história da NBA: 30,12 por jogo</li>
-                    <li>Recordista de títulos de cestinha (10)</li>
-                    <li>63 pontos em um jogo de playoffs contra o Boston Celtics (1986)</li>
-                    <li>8 jogos de playoffs com 50 ou mais pontos</li>
-                    <li>38 pontos no lendário "Flu Game" das Finais de 1997</li>
-                    <li>6 MVPs das Finais, recorde da liga</li>
-                </ul>
+            <div class="footer-bottom">
+            
             </div>
         </div>
-    </div>
+    </footer>
 
-    <div class="container">
-        <div class="licao">
-            <h2>A Lição que Jordan Transmite</h2>
-            <p>
-                "Eu errei mais de 9.000 arremessos na carreira, perdi quase 300 jogos e 26 vezes fui escolhido para o arremesso da vitória e falhei. Fracassei várias e várias vezes. E é por isso que eu tenho sucesso."
-            </p>
-            <p class="assinatura">Persistência, trabalho duro e coragem para tentar de novo: o fracasso é apenas parte do caminho.</p>
-        </div>
-    </div>
-
-    <div class="footer">
-        <div class="container">
-            <p>&copy; 2026 Meu Mundo NBA. Todos os direitos reservados.</p>
-        </div>
-    </div>
-
+    <script src="./js/site.js"></script>
 </body>
 
 </html>

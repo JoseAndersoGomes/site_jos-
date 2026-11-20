@@ -1,175 +1,189 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crie sua conta no Meu Mundo NBA e participe da votação da comunidade.">
+    <title>Criar conta — Meu Mundo NBA</title>
 
-  <title>AquaTech | Cadastro</title>
+    <script src="./js/sessao.js"></script>
 
-  <script src="./js/sessao.js"></script>
-
-  <link rel="stylesheet" href="./css/cadastro_css.css" />
-  <link rel="icon" href="./assets/icon/favicon2.ico" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link rel="stylesheet" href="./css/conta.css">
+    <link rel="icon" href="./assets/icon/favicon2.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
-<body>
-  
-  <!--header inicio-->
-  <div class="header">
-    <div class="container">
-      <h1 class="titulo">draft</h1>
-      <ul class="navbar">
-        <li>
-          <a href="index.html">Inicial</a>
-        </li>
-        <li>
-          <a href="simulador.html">Simulador</a>
-        </li>
-        <li>|</li>
-        <li>
-          <a href="login.html">Login</a>
-        </li>
-        <li class="agora">
-          <a href="#">Cadastro</a>
-        </li>
-      </ul>
-    </div>
-  </div>
-  <!--header fim-->
+<body class="auth-page">
 
-  <div class="login">
-    <div class="alerta_erro">
-      <div class="card_erro" id="cardErro">
-        <span id="mensagem_erro"></span>
-      </div>
-    </div>
-    <div class="container">
-      <div class="card card-cadastro">
-        <h2>Bem-vindo!</h2>
-        <div class="formulario">
-          <!--
-                         Para inserir mais um campo, copie uma das inputs abaixo.
-                         Assim que inserir vá para o script abaixo.
-                     -->
-          <div class="campo_peixe">
-            <span>Código de ativação:</span>
-            <input id="codigo_input" type="text" placeholder="Insira aqui seu código" />
-          </div>
-          <div class="campo">
-            <span>Nome:</span>
-            <input id="nome_input" type="text" placeholder="Seu nome" />
-          </div>
-          <div class="campo">
-            <span>E-mail:</span>
-            <input id="email_input" type="text" placeholder="meuemail@provedor.com" />
-          </div>
-          <div class="campo">
-            <span>Senha:</span>
-            <input id="senha_input" type="password" placeholder="******" />
-          </div>
-          <div class="campo">
-            <span>Confirmação da Senha:</span>
-            <input id="confirmacao_senha_input" type="password" placeholder="******" />
-          </div>
-          <button class="botao" onclick="cadastrar()">Cadastrar</button>
-        </div>
-        <div id="div_aguardar" class="loading-div">
-          <img src="./assets/circle-loading.gif" id="loading-gif" />
-        </div>
+    <main class="auth">
+        <section class="auth__visual" aria-label="Ginásio de basquete">
+            <img src="./assets/imgs/ginasio-antigo.jpg" alt="Interior de um ginásio de basquete" fetchpriority="high">
 
-        <div id="div_erros_login"></div>
-      </div>
-    </div>
-  </div>
+            <a class="brand auth__brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="42" height="42">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
 
-  <!--footer inicio-->
-  <div class="footer">
-    <div class="container">
-      <h4>Feito com amor por aluno &hearts; SPTech &copy; 2023-2026</h4>
-    </div>
-  </div>
-  <!--footer fim-->
+            <div class="auth__visual-content">
+                <p class="eyebrow">Primeiro arremesso</p>
+                <p class="auth__quote">Toda história tem um começo.</p>
+                <p class="auth__caption">
+                    Crie sua conta para votar no seu time, acompanhar os resultados
+                    e fazer parte da comunidade.
+                </p>
+            </div>
+        </section>
+
+        <section class="auth__panel">
+            <div class="auth__top">
+                <a class="auth__back" href="index.html">← Voltar ao site</a>
+                
+            </div>
+
+            <div class="auth__card">
+                <p class="eyebrow">BEM VINDO AO DRAFT</p>
+                <h1 class="auth__title">Criar sua<br><em>conta</em></h1>
+                <p class="auth__sub">
+                    Leva menos de um minuto. Depois disso, é só votar e acompanhar o painel.
+                </p>
+
+                <div class="alerta_erro">
+                    <div class="card_erro" id="cardErro">
+                        <span id="mensagem_erro"></span>
+                    </div>
+                </div>
+
+                <form class="auth__form" onsubmit="return cadastrar()" novalidate>
+                    <label class="field" for="nome_input">
+                        <span>Nome</span>
+                        <input id="nome_input" type="text" placeholder="Como você quer ser chamado" autocomplete="name">
+                    </label>
+
+                    <label class="field" for="email_input">
+                        <span>E-mail</span>
+                        <input id="email_input" type="text" placeholder="voce@email.com" autocomplete="email">
+                    </label>
+
+                    <label class="field" for="senha_input">
+                        <span>Senha</span>
+                        <input id="senha_input" type="password" placeholder="Mínimo de 8 caracteres" autocomplete="new-password">
+                        <small class="field__hint">Use letras maiúsculas e minúsculas.</small>
+                    </label>
+
+                    <label class="field" for="confirmacao_senha_input">
+                        <span>Confirmação da senha</span>
+                        <input id="confirmacao_senha_input" type="password" placeholder="Repita a senha" autocomplete="new-password">
+                    </label>
+
+                    <button class="botao auth__submit" type="submit">
+                        Cadastrar <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+
+                <div id="div_aguardar" class="loading-div">
+                    <span id="loading-gif" class="loading-ball" aria-hidden="true"></span>
+                    <span>Criando sua conta...</span>
+                </div>
+
+                <div id="div_erros_login" class="auth__errors" role="alert"></div>
+
+                <p class="auth__alt">Já tem conta? <a href="login.html">Entrar</a></p>
+            </div>
+
+            <p class="auth__foot">
+                © 2026 Meu Mundo NBA · <a href="creditos.html">Créditos das imagens</a>
+            </p>
+        </section>
+    </main>
+
+    <script>
+        function mostrarErro(mensagem) {
+            cardErro.style.display = "block";
+            cardErro.classList.remove("sucesso");
+            mensagem_erro.innerHTML = mensagem;
+        }
+
+        function mostrarSucesso(mensagem) {
+            cardErro.style.display = "block";
+            cardErro.classList.add("sucesso");
+            mensagem_erro.innerHTML = mensagem;
+        }
+
+        function cadastrar() {
+            var nomeVar = document.getElementById("nome_input").value.trim();
+            var emailVar = document.getElementById("email_input").value.trim();
+            var senhaVar = document.getElementById("senha_input").value;
+            var confirmacaoSenhaVar = document.getElementById("confirmacao_senha_input").value;
+
+            let indice_com = emailVar.indexOf('.com');
+            let indice_arroba = emailVar.indexOf('@');
+            let arroba_antes_com = indice_arroba < indice_com;
+            let comeca_com_arroba = emailVar.startsWith('@');
+            let contem_espaco = emailVar.includes(' ');
+
+            if (nomeVar == "" || emailVar == "" || senhaVar == "" || confirmacaoSenhaVar == "") {
+                mostrarErro("Preencha todos os campos para continuar.");
+                return false;
+            }
+
+            if (indice_com == -1 || indice_arroba == -1 || !arroba_antes_com || comeca_com_arroba || contem_espaco) {
+                mostrarErro("E-mail inválido. Use o formato nome@provedor.com.");
+                return false;
+            }
+
+            if (senhaVar.length < 8 || senhaVar == senhaVar.toUpperCase() || senhaVar == senhaVar.toLowerCase()) {
+                mostrarErro("Senha inválida. Use pelo menos 8 caracteres, com letras maiúsculas e minúsculas.");
+                return false;
+            }
+
+            if (senhaVar != confirmacaoSenhaVar) {
+                mostrarErro("As senhas não coincidem.");
+                return false;
+            }
+
+            setInterval(sumirMensagem, 5000);
+            aguardar();
+
+            fetch("/usuarios/cadastrar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    nomeServer: nomeVar,
+                    emailServer: emailVar,
+                    senhaServer: senhaVar
+                }),
+            })
+                .then(function (resposta) {
+                    console.log("resposta: ", resposta);
+
+                    if (resposta.ok) {
+                        finalizarAguardar();
+                        mostrarSucesso("Cadastro realizado com sucesso! Redirecionando para o login...");
+
+                        setTimeout(() => {
+                            window.location = "login.html";
+                        }, 1500);
+                    } else {
+                        throw "Houve um erro ao tentar realizar o cadastro!";
+                    }
+                })
+                .catch(function (erro) {
+                    console.log(`#ERRO: ${erro}`);
+                    finalizarAguardar();
+                    mostrarErro("Não foi possível concluir o cadastro. Verifique os dados e tente novamente.");
+                });
+
+            return false;
+        }
+
+        function sumirMensagem() {
+            cardErro.style.display = "none";
+        }
+    </script>
 </body>
 
 </html>
-
-<script>
-
-  // Array para armazenar empresas cadastradas para validação de código de ativação 
-  let listaEmpresasCadastradas = [];
-
- 
-  function cadastrar() {
-    // 1. Captura os valores primeiro
-    var nomeVar = nome_input.value;
-    var emailVar = email_input.value;
-    var senhaVar = senha_input.value;
-    var confirmacaoSenhaVar = confirmacao_senha_input.value;
-
-    // 2. Validações de email
-    let indice_com = emailVar.indexOf('.com');
-    let indice_arroba = emailVar.indexOf('@');
-    let arroba_antes_com = indice_arroba < indice_com;
-    let comeca_com_arroba = emailVar.startsWith('@');
-    let contem_espaco = emailVar.includes(' ');
-
-    // 3. Verifica campos vazios
-    if (nomeVar == "" || emailVar == "" || senhaVar == "" || confirmacaoSenhaVar == "") {
-      cardErro.style.display = "block";
-      mensagem_erro.innerHTML = "Preencha todos os campos para continuar!";
-      return false;
-    } else { 
-      if (indice_com == -1 || indice_arroba == -1 || !arroba_antes_com || comeca_com_arroba || contem_espaco) {
-        alert(`E-mail inválido!`);
-        return false;
-      } else if (senhaVar.length < 8 || senhaVar == senhaVar.toUpperCase() || senhaVar == senhaVar.toLowerCase()) {
-        alert(`Senha inválida! Use 8 caracteres, maiúsculas e minúsculas.`);
-        return false;
-      } else if (senhaVar != confirmacaoSenhaVar) {
-        alert(`As senhas não coincidem!`);
-        return false;
-      }
-      setInterval(sumirMensagem, 5000);
-    }
-
-    // 4. Envia os dados limpos para a API
-    fetch("/usuarios/cadastrar", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        nomeServer: nomeVar,
-        emailServer: emailVar,
-        senhaServer: senhaVar
-      }),
-    })
-      .then(function (resposta) {
-        console.log("resposta: ", resposta);
-
-        if (resposta.ok) {
-          cardErro.style.display = "block";
-          mensagem_erro.innerHTML = "Cadastro realizado com sucesso! Redirecionando...";
-
-          setTimeout(() => {
-            window.location = "login.html";
-          }, 1500);
-          
-        } else {
-          throw "Houve um erro ao tentar realizar o cadastro!";
-        }
-      })
-      .catch(function (resposta) {
-        console.log(`#ERRO: ${resposta}`);
-      });
-
-    return false;
-  }
-
-  function sumirMensagem() {
-    cardErro.style.display = "none";
-  }
-</script>

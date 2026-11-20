@@ -4,121 +4,324 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Mundo NBA | Página Inicial</title>
+    <meta name="description" content="Meu Mundo NBA: histórias, lendas e a cultura do basquete contadas de um jeito editorial.">
+    <title>Meu Mundo NBA — Basquete, cultura e vida</title>
 
-    <link rel="stylesheet" href="./css/estilo.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <link rel="stylesheet" href="./css/site.css">
     <link rel="icon" href="./assets/imgs/nba-oficial.png">
 </head>
 
 <body>
 
-    <!-- Cabecalho -->
-    <div class="header">
-        <div class="container">
-            <div class="começo">
-                <a href="index.html">
-                    <img src="./assets/imgs/nba-oficial.png" alt="Logo NBA" class="logo-nba">
-                </a>
+    <header class="site-header" data-header>
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="40" height="40">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
 
-                <h1 class="titulo-nba">
-                    <span class="texto-azul">MEU MUNDO</span>
-                    <span class="texto-vermelho">NBA</span>
-                </h1>
+            <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+                <a href="index.html" aria-current="page">Início</a>
+                <a href="historia_basquete.html">História</a>
+                <a href="minha_vida_basquete.html">Minha história</a>
+                <a href="lenda_michael_jordan.html">Lendas</a>
+                <a href="simulador.html">Desafio</a>
+            </nav>
 
-                <nav class="menu">
-                    <a href="index.html">Início</a> |
-                    <a href="historia_basquete.html">Historia do Basquete</a> |
-                    <a href="minha_vida_basquete.html">Minha Historia</a> |
-                    <a href="cadastro.html">Cadastro</a> |
-                    <a href="login.html">Login</a>
-                </nav>
+            <div class="site-header__actions">
+                <a class="btn btn--orange btn--sm" href="votacao.html">Votar</a>
+                <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="siteNav"
+                    aria-expanded="false" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
             </div>
         </div>
-    </div>
+    </header>
 
-    <!-- Banner -->
-    <div class="banner">
-        <div class="container">
-            <div class="caixa-texto">
-                <h2>
-                    Em meio ao caos de um mundo dinâmico, o basquete surge como o ponto de equilíbrio.
-                    Ele cria pontes dentro e fora da quadra, aprimora a mente e salva futuros.
-                    O basquete deixa de ser apenas um jogo e passa a ser um porto seguro na vida de milhões.
-                </h2>
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero__media">
+                <img src="./assets/imgs/arena-lotada.jpg" alt="Arena lotada durante um jogo de basquete"
+                    fetchpriority="high">
+            </div>
+
+            <div class="hero__content wrap">
+                <p class="eyebrow">Basquete · Cultura · Vida</p>
+                <h1 class="hero__title">O jogo que mudou <em>tudo</em></h1>
+                <p class="hero__deck">
+                    Do ginásio de Springfield às quadras de rua do mundo inteiro. Uma história sobre como uma bola,
+                    uma cesta e cinco pessoas podem transformar uma vida.
+                </p>
+                <div class="hero__actions">
+                    <a class="btn btn--orange" href="historia_basquete.html">
+                        Explorar a história <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="btn btn--ghost" href="minha_vida_basquete.html">Minha história</a>
+                </div>
+            </div>
+
+            <div class="hero__meta">
+                <strong>Desde 1891</strong>
+                <span>Springfield, Massachusetts</span>
+            </div>
+            <span class="hero__number" aria-hidden="true">23</span>
+        </section>
+
+        <!-- Faixa de times -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker__track">
+                <div class="ticker__group">
+                    <span>Los Angeles Lakers</span>
+                    <span>Chicago Bulls</span>
+                    <span>Boston Celtics</span>
+                    <span>Golden State Warriors</span>
+                    <span>San Antonio Spurs</span>
+                    <span>Miami Heat</span>
+                    <span>New York Knicks</span>
+                    <span>Cleveland Cavaliers</span>
+                </div>
+                <div class="ticker__group">
+                    <span>Los Angeles Lakers</span>
+                    <span>Chicago Bulls</span>
+                    <span>Boston Celtics</span>
+                    <span>Golden State Warriors</span>
+                    <span>San Antonio Spurs</span>
+                    <span>Miami Heat</span>
+                    <span>New York Knicks</span>
+                    <span>Cleveland Cavaliers</span>
+                </div>
             </div>
         </div>
-    </div>
 
-    <!-- Conteudo principal -->
-    <div class="secao-imagens">
-        <div class="container">
-            <h3>Explore o Nosso Conteudo</h3>
-            <div class="galeria-links">
-
-                <a href="historia_basquete.html" class="card">
-                    <div class="card-imagem">
-                        <img src="./assets/imgs/historia-basquete.jpg" alt="Historia do Basquete">
-                        <span class="card-titulo">Historia do Basquete</span>
+        <!-- Explore -->
+        <section class="section section--paper" id="explore">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">01 — Explore</p>
+                        <h2>Três caminhos para entrar no jogo</h2>
                     </div>
-                </a>
+                    <p>
+                        A história do esporte, a minha relação com ele e os números da comunidade.
+                        Escolha por onde começar.
+                    </p>
+                </div>
 
-                <a href="minha_vida_basquete.html" class="card">
-                    <div class="card-imagem">
-                        <img src="./assets/imgs/jogador-cesta.jpg" alt="Minha historia com o basquete">
-                        <span class="card-titulo">Como o Basquete Mudou Minha Vida</span>
+                <div class="explore">
+                    <a class="story-card story-card--main explore__main" href="historia_basquete.html" data-reveal>
+                        <div class="story-card__media">
+                            <img src="./assets/imgs/historia-basquete.jpg" alt="Cena histórica do basquete"
+                                loading="lazy">
+                        </div>
+                        <span class="story-card__index">01 / História</span>
+                        <p class="story-card__kicker">Linha do tempo</p>
+                        <h3>De uma cesta de pêssego ao jogo global</h3>
+                        <p>
+                            1891, Springfield. Treze regras, duas cestas e uma bola de futebol.
+                            O esporte que atravessou o século começa aqui.
+                        </p>
+                        <span class="story-card__cta">Ler a linha do tempo <span aria-hidden="true">→</span></span>
+                    </a>
+
+                    <div class="explore__side">
+                        <a class="story-card" href="minha_vida_basquete.html" data-reveal data-delay="80">
+                            <div class="story-card__media">
+                                <img src="./assets/imgs/quadra-sunset-2.jpg"
+                                    alt="Quadra de basquete ao pôr do sol" loading="lazy">
+                            </div>
+                            <span class="story-card__index">02 / Pessoal</span>
+                            <p class="story-card__kicker">Minha história</p>
+                            <h3>O basquete me encontrou no 6º ano</h3>
+                            <p>
+                                Do Maximiliano ao Paulistano: como o jogo virou rotina,
+                                refúgio e identidade.
+                            </p>
+                            <span class="story-card__cta">Ler minha história <span aria-hidden="true">→</span></span>
+                        </a>
+
+                        <a class="story-card" href="votacao.html" data-reveal data-delay="140">
+                            <div class="story-card__media">
+                                <img src="./assets/imgs/torcida-raptors.jpg"
+                                    alt="Torcedores do Toronto Raptors celebrando na arquibancada" loading="lazy">
+                            </div>
+                            <span class="story-card__index">03 / Comunidade</span>
+                            <p class="story-card__kicker">Votação</p>
+                            <h3>A torcida também joga</h3>
+                            <p>
+                                Vote no seu time e acompanhe os números da comunidade
+                                no painel de resultados.
+                            </p>
+                            <span class="story-card__cta">Votar agora <span aria-hidden="true">→</span></span>
+                        </a>
                     </div>
-                </a>
+                </div>
+            </div>
+        </section>
 
-
-                <a href="./dashboard/dashboard.html" class="card">
-                    <div class="card-imagem">
-                        <img src="./assets/imgs/banner-nba.jpg" alt="Resultados da votacao">
-                        <span class="card-titulo">Ver Resultados</span>
+        <!-- Lendas -->
+        <section class="section section--ink">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">02 — Lendas</p>
+                        <h2>Três nomes que mudaram o jogo</h2>
                     </div>
-                </a>
+                    <p>
+                        Não é só sobre pontos e títulos. É sobre o que eles fizeram
+                        o basquete parecer possível.
+                    </p>
+                </div>
 
+                <div class="legends">
+                    <a class="legend-card" href="lenda_michael_jordan.html" data-reveal>
+                        <div class="legend-card__media">
+                            <img src="./assets/imgs/michael-jordan.jpg" alt="Michael Jordan em ação pelo Chicago Bulls"
+                                loading="lazy">
+                        </div>
+                        <span class="legend-card__number" aria-hidden="true">23</span>
+                        <div class="legend-card__body">
+                            <p class="legend-card__meta">Chicago Bulls · 1984–1998</p>
+                            <h3>Michael Jordan</h3>
+                            <p class="legend-card__stats">6 títulos · 6 MVP das Finais</p>
+                        </div>
+                    </a>
+
+                    <a class="legend-card" href="lenda_kobe_bryant.html" data-reveal data-delay="80">
+                        <div class="legend-card__media">
+                            <img src="./assets/imgs/kobe-bryant.jpg" alt="Kobe Bryant em quadra pelo Los Angeles Lakers"
+                                loading="lazy">
+                        </div>
+                        <span class="legend-card__number" aria-hidden="true">24</span>
+                        <div class="legend-card__body">
+                            <p class="legend-card__meta">Los Angeles Lakers · 1996–2016</p>
+                            <h3>Kobe Bryant</h3>
+                            <p class="legend-card__stats">5 títulos · 81 pontos em um jogo</p>
+                        </div>
+                    </a>
+
+                    <a class="legend-card" href="lenda_lebron_james.html" data-reveal data-delay="140">
+                        <div class="legend-card__media">
+                            <img src="./assets/imgs/lebron-james.jpg" alt="LeBron James em ação pelo Los Angeles Lakers"
+                                loading="lazy">
+                        </div>
+                        <span class="legend-card__number" aria-hidden="true">6</span>
+                        <div class="legend-card__body">
+                            <p class="legend-card__meta">Cleveland · Miami · Lakers</p>
+                            <h3>LeBron James</h3>
+                            <p class="legend-card__stats">4 títulos · maior pontuador da NBA</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Citação pessoal -->
+        <section class="quote-band">
+            <div class="quote-band__bg">
+                <img src="./assets/imgs/torcida-fogo.jpg"
+                    alt="Arena de basquete iluminada, com fumaça e telão central antes do jogo" loading="lazy">
+            </div>
+            <div class="wrap" data-reveal>
+                <p class="eyebrow">Uma frase, uma vida</p>
+                <blockquote>“O basquete sempre me ajudou a virar a <em>página</em>.”</blockquote>
+                <cite>Minha história com o basquete — leia o capítulo completo</cite>
+            </div>
+        </section>
+
+        <!-- Números -->
+        <section class="section section--paper">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">03 — O jogo em números</p>
+                        <h2>Um esporte, muitas escalas</h2>
+                    </div>
+                    <p>
+                        Quatro números para entender por que o basquete nunca coube
+                        apenas dentro das quatro linhas.
+                    </p>
+                </div>
+
+                <div class="stat-grid" data-reveal>
+                    <div class="stat">
+                        <span class="stat__num">1891</span>
+                        <span class="stat__label">Ano em que James Naismith criou o basquete em Springfield</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">3,05<span>m</span></span>
+                        <span class="stat__label">Altura da cesta desde as duas cestas de pêssego originais</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num">24<span>s</span></span>
+                        <span class="stat__label">Tempo máximo para atacar depois da criação do relógio de arremesso</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__num"><b data-count="40000" data-suffix="+">40.000+</b></span>
+                        <span class="stat__label">Pontos de LeBron James, maior pontuador da história da NBA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA votação -->
+        <section class="vote-cta">
+            <div class="vote-cta__media">
+                <img src="./assets/imgs/aro-rosa.jpg" alt="Aro de basquete recortado contra o céu" loading="lazy">
+            </div>
+            <div class="vote-cta__body" data-reveal>
+                <p class="eyebrow">04 — Torcida</p>
+                <h2>Qual é o seu time?</h2>
+                <p>
+                    Lakers, Bulls, Celtics ou Warriors? Escolha o seu e deixe sua marca
+                    na votação da comunidade.
+                </p>
+                <div class="vote-cta__actions">
+                    <a class="btn btn--orange" href="votacao.html">
+                        Votar agora <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="vote-cta__link" href="login.html">Ver painel de resultados</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                        <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="52" height="52">
+                        <span class="brand__name">Meu Mundo <b>NBA</b></span>
+                    </a>
+                    <p>
+                        Um projeto acadêmico sobre basquete, cultura e histórias
+                        que atravessam gerações.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Navegue</h3>
+                    <a href="historia_basquete.html">História do basquete</a>
+                    <a href="minha_vida_basquete.html">Minha história</a>
+                    <a href="lenda_michael_jordan.html">Michael Jordan</a>
+                    <a href="lenda_kobe_bryant.html">Kobe Bryant</a>
+                    <a href="lenda_lebron_james.html">LeBron James</a>
+                </div>
+
+               
+            </div>
+
+            <div class="footer-bottom">
+              
             </div>
         </div>
-    </div>
+    </footer>
 
-    <!-- Lendas -->
-    <div class="curiosidades">
-        <div class="container">
-            <h3>Lendas do Basquete</h3>
-            <div class="galeria-links">
-
-                <a href="lenda_michael_jordan.html" class="card">
-                    <div class="card-imagem">
-                        <img src="./assets/imgs/michael-jordan.jpg" alt="Michael Jordan">
-                        <span class="card-titulo">Michael Jordan</span>
-                    </div>
-                </a>
-
-                <a href="lenda_kobe_bryant.html" class="card">
-                    <div class="card-imagem">
-                        <img src="./assets/imgs/kobe-bryant.jpg" alt="Kobe Bryant">
-                        <span class="card-titulo">Kobe Bryant</span>
-                    </div>
-                </a>
-
-                <a href="lenda_lebron_james.html" class="card">
-                    <div class="card-imagem">
-                        <img src="./assets/imgs/lebron-james.jpg" alt="LeBron James">
-                        <span class="card-titulo">LeBron James</span>
-                    </div>
-                </a>
-
-            </div>
-        </div>
-    </div>
-
-    <!-- Rodape -->
-    <div class="footer">
-        <div class="container">
-            <p>&copy; 2026 Meu Mundo NBA. Projeto institucional academico - SPTech.</p>
-
-        </div>
-    </div>
-
+    <script src="./js/site.js"></script>
 </body>
+
 </html>

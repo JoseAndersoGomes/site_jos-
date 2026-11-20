@@ -64,6 +64,11 @@
             return context.parsed.y + ' votos';
         };
 
+        // Chart.js mais recente não expõe todos os subobjetos de escala por padrão
+        Chart.defaults.scales.category = Chart.defaults.scales.category || {};
+        Chart.defaults.scales.category.grid = Chart.defaults.scales.category.grid || {};
+        Chart.defaults.scales.category.border = Chart.defaults.scales.category.border || {};
+        Chart.defaults.scales.category.ticks = Chart.defaults.scales.category.ticks || {};
         Chart.defaults.scales.category.grid.display = false;
         Chart.defaults.scales.category.border.display = false;
         Chart.defaults.scales.category.ticks.color = '#334155';
@@ -74,6 +79,10 @@
             weight: '600'
         };
 
+        Chart.defaults.scales.linear = Chart.defaults.scales.linear || {};
+        Chart.defaults.scales.linear.grid = Chart.defaults.scales.linear.grid || {};
+        Chart.defaults.scales.linear.border = Chart.defaults.scales.linear.border || {};
+        Chart.defaults.scales.linear.ticks = Chart.defaults.scales.linear.ticks || {};
         Chart.defaults.scales.linear.grid.color = 'rgba(15, 23, 42, 0.07)';
         Chart.defaults.scales.linear.grid.drawTicks = false;
         Chart.defaults.scales.linear.border.display = false;
@@ -137,11 +146,7 @@
                     Gráfico de votos
                 </a>
 
-                <a href="./mural.html">
-                    <i class="fa-regular fa-comments" aria-hidden="true"></i>
-                    Fórum / avisos
-                </a>
-            </nav>
+         
 
             <button class="btn-sair" type="button" onclick="limparSessao()">
                 <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
@@ -196,10 +201,6 @@
                     </div>
                 </section>
 
-                <footer class="rodape">
-                    <p>Meu Mundo NBA &middot; Projeto acadêmico SPTech</p>
-                    <p>Resultados atualizados automaticamente</p>
-                </footer>
 
             </div>
         </main>
@@ -221,6 +222,18 @@
         Heat: "../assets/times/heat.png",
         Spurs: "../assets/times/spurs.png",
         Mavericks: "../assets/times/mavericks.png"
+    };
+
+    // Cores oficiais dos times da NBA (usadas no gráfico e na atualização)
+    const coresTimes = {
+        Lakers: '#552583',
+        Bulls: '#CE1141',
+        Celtics: '#007A33',
+        Warriors: '#006BB6',
+        Kings: '#5A2D81',
+        Heat: '#98002E',
+        Spurs: '#000000',
+        Mavericks: '#00538B'
     };
 
     // Monta os cards do ranking com foto, nome e quantidade de votos
@@ -273,18 +286,6 @@
     // 2. DESENHAR O GRÁFICO NA TELA
     function plotarGrafico(resposta) {
         console.log('Iniciando plotagem do gráfico...');
-
-        // Cores oficiais dos times da NBA
-        const coresTimes = {
-            Lakers: '#552583',
-            Bulls: '#CE1141',
-            Celtics: '#007A33',
-            Warriors: '#006BB6',
-            Kings: '#5A2D81',
-            Heat: '#98002E',
-            Spurs: '#000000',
-            Mavericks: '#00538B'
-        };
 
         let labels = [];
         let coresBarras = [];

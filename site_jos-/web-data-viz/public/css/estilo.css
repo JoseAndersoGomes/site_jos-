@@ -1,12 +1,74 @@
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap');
 
-/* ===== Geral ===== */
+/* ==========================================================================
+   Meu Mundo NBA — base visual dos painéis
+   Tema claro, simples e consistente com o site.
+   ========================================================================== */
+
+:root {
+    --cor-fundo: #F8F9FA;
+    --cor-card: #FFFFFF;
+    --cor-texto: #1E242B;
+    --cor-texto-suave: #5B6673;
+    --cor-laranja: #FF6B00;
+    --cor-azul: #1D428A;
+    --cor-azul-escuro: #142C5C;
+    --cor-vermelho: #C8102E;
+    --cor-borda: #E1E6ED;
+    --cor-verde: #1E7B45;
+    --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --raio: 12px;
+    --raio-pequeno: 8px;
+    --fonte-titulo: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    --fonte-texto: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-    background: linear-gradient(135deg, #0a2474 0%, #000000 100%);
-    color: #ffffff;
-    font-family: 'Open Sans', Arial, sans-serif;
     margin: 0;
     padding: 0;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--cor-azul);
+}
+
+a:hover {
+    color: var(--cor-laranja);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--cor-azul);
+    font-family: var(--fonte-titulo);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0 0 1em;
+}
+
+p:last-child {
+    margin-bottom: 0;
 }
 
 .container {
@@ -15,12 +77,26 @@ body {
     margin: 0 auto;
 }
 
-/* ===== Cabeçalho ===== */
+::selection {
+    background: var(--cor-laranja);
+    color: var(--cor-texto);
+}
+
+:focus-visible {
+    outline: 2px solid var(--cor-laranja);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Classes antigas mantidas para compatibilidade
+   ========================================================================== */
+
 .header {
-    background-color: #111111;
-    padding: 20px 0;
+    padding: 24px 0;
+    border-bottom: 4px solid var(--cor-laranja);
+    background: var(--cor-azul);
+    color: #FFFFFF;
     text-align: center;
-    border-bottom: 4px solid #ff6b00;
 }
 
 .começo {
@@ -35,58 +111,71 @@ body {
 }
 
 .titulo-nba {
-    font-size: 2.5rem;
-    text-transform: uppercase;
     margin: 0;
+    color: #FFFFFF;
+    font-size: 2.2rem;
+    text-transform: uppercase;
 }
 
 .texto-azul {
-    color: #0077b6;
+    color: #4B74C6;
 }
 
 .texto-vermelho {
-    color: #d90429;
+    color: var(--cor-vermelho);
 }
 
-/* ===== Menu ===== */
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 14px;
+}
+
 .menu a {
-    color: #ffffff;
-    text-decoration: none;
     padding: 8px 15px;
+    border-radius: 6px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
 }
 
 .menu a:hover {
-    background-color: #ff6b00;
+    background-color: var(--cor-laranja);
+    color: var(--cor-texto);
 }
 
-/* ===== Banner (index) ===== */
+/* Banner */
 .banner {
     padding: 30px 0;
 }
 
 .caixa-texto h2 {
-    background-image: url('../assets/imgs/banner-nba.jpg');
-    background-size: cover;
-    background-position: center;
-    background-color: rgba(0, 0, 0, 0.75);
-    background-blend-mode: darken;
+    margin: 0;
     padding: 40px 20px;
-    border: 3px solid #ff6b00;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 6px solid var(--cor-laranja);
+    border-radius: var(--raio);
+    background:
+        linear-gradient(90deg, rgba(20, 44, 92, 0.94), rgba(20, 44, 92, 0.72)),
+        url('../assets/imgs/banner-nba.jpg') center / cover no-repeat;
+    color: #FFFFFF;
     font-size: 1.2rem;
-    line-height: 1.5;
+    line-height: 1.6;
     text-align: center;
 }
 
-/* ===== Seções e cards (index) ===== */
+/* Seções e cards */
 .secao-imagens,
 .curiosidades {
-    text-align: center;
     padding-bottom: 40px;
+    text-align: center;
 }
 
 .secao-imagens h3,
 .curiosidades h3 {
-    color: #ff6b00;
+    color: var(--cor-azul);
     font-size: 1.5rem;
 }
 
@@ -98,16 +187,24 @@ body {
 }
 
 .card {
-    background-color: #1c2541;
-    border: 3px solid #0077b6;
-    padding: 10px;
-    text-decoration: none;
-    color: #ffffff;
     display: block;
     max-width: 260px;
-    border-radius: 12px;
+    padding: 10px;
     overflow: hidden;
-    transition: transform 0.2s, border-color 0.2s;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-card);
+    box-shadow: var(--sombra);
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    border-color: var(--cor-laranja);
+    color: var(--cor-texto);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
 .card-imagem {
@@ -115,14 +212,14 @@ body {
     width: 100%;
     height: 180px;
     overflow: hidden;
+    border-radius: var(--raio-pequeno);
 }
 
 .card-imagem img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform 0.3s;
+    transition: transform 0.3s ease;
 }
 
 .card:hover .card-imagem img {
@@ -131,38 +228,30 @@ body {
 
 .card-titulo {
     position: absolute;
+    right: 0;
     bottom: 0;
     left: 0;
-    width: 100%;
-    background: rgba(0, 0, 0, 0.7);
-    color: #ffffff;
     padding: 8px 10px;
+    background: rgba(20, 44, 92, 0.9);
+    color: #FFFFFF;
     font-size: 0.95rem;
-    font-weight: bold;
+    font-weight: 700;
     text-align: left;
-    box-sizing: border-box;
 }
 
-
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: #ff6b00;
-}
-
-/* Responsividade: cards empilhados no celular */
 @media (max-width: 600px) {
     .galeria-links {
         flex-direction: column;
         align-items: center;
     }
+
     .card {
-        max-width: 100%;
         width: 90%;
+        max-width: 100%;
     }
 }
 
-/* ===== Página de História ===== */
+/* Blocos de texto e imagem */
 .secao-texto {
     padding: 20px 0;
 }
@@ -171,129 +260,132 @@ body {
     display: flex;
     align-items: center;
     gap: 25px;
-    background-color: #1c2541;
-    border-left: 6px solid #ff6b00;
+    margin-bottom: 20px;
     padding: 20px;
+    border: 1px solid var(--cor-borda);
+    border-left: 6px solid var(--cor-laranja);
+    border-radius: var(--raio);
+    background: var(--cor-card);
+    box-shadow: var(--sombra);
 }
 
 .bloco img {
     width: 300px;
     height: 200px;
+    flex-shrink: 0;
+    border-radius: var(--raio-pequeno);
     object-fit: cover;
-    border: 3px solid #0077b6;
 }
 
 .bloco-texto h2 {
-    color: #ff6b00;
     margin-top: 0;
+    color: var(--cor-azul);
 }
 
 .bloco-texto p {
+    color: var(--cor-texto-suave);
     line-height: 1.6;
 }
 
-/* ===== Clubes por onde passei ===== */
+@media (max-width: 760px) {
+    .bloco {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bloco img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* Clubes */
 .secao-clubes {
     padding: 20px 0;
 }
 
 .titulo-clubes {
-    color: #ff6b00;
-    text-align: center;
-    font-size: 1.8rem;
     margin-bottom: 30px;
+    color: var(--cor-azul);
+    font-size: 1.7rem;
+    text-align: center;
 }
 
 .lista-clubes {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
 }
 
 .clube {
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
     width: 90%;
     max-width: 500px;
-    background-color: #1c2541;
-    border: 3px solid #0077b6;
-    border-radius: 12px;
     padding: 20px;
-    margin-bottom: 10px;
+    border: 1px solid var(--cor-borda);
+    border-top: 4px solid var(--cor-azul);
+    border-radius: var(--raio);
+    background: var(--cor-card);
+    box-shadow: var(--sombra);
+    text-align: center;
 }
 
 .clube img {
     width: 100px;
     height: 100px;
-    object-fit: contain;
     margin-bottom: 12px;
-    border: 2px solid #0077b6;
-    border-radius: 8px;
-    background-color: #ffffff;
     padding: 6px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pequeno);
+    background: #FFFFFF;
+    object-fit: contain;
 }
 
 .clube h3 {
-    color: #ff6b00;
-    font-size: 1.3rem;
-    margin: 0 0 6px 0;
+    margin: 0 0 6px;
+    color: var(--cor-azul);
+    font-size: 1.2rem;
 }
 
 .clube .periodo {
-    color: #ffffff;
-    font-size: 0.9rem;
-    font-weight: bold;
-    margin: 0 0 10px 0;
+    margin: 0 0 10px;
+    color: var(--cor-laranja);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
 }
 
 .clube p {
-    color: #e0e0e0;
-    font-size: 0.95rem;
-    line-height: 1.5;
     margin: 0;
-}
-
-/* ===== Melhorias simples na página ===== */
-.secao-texto .bloco:nth-child(even) {
-    background-color: #161d33;
-}
-
-.bloco img {
-    border-radius: 8px;
-}
-
-.bloco {
-    border-radius: 12px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-    transition: transform 0.2s;
-}
-
-.bloco:hover {
-    transform: translateY(-3px);
+    color: var(--cor-texto-suave);
+    font-size: 0.93rem;
+    line-height: 1.5;
 }
 
 .titulo-pagina {
-    text-align: center;
-    color: #ff6b00;
-    font-size: 2rem;
     margin-bottom: 30px;
+    color: var(--cor-azul);
+    font-size: 2rem;
+    text-align: center;
 }
 
-/* ===== Rodapé ===== */
+/* Rodapé */
 .footer {
-    background-color: #050a14;
-    border-top: 4px solid #ff6b00;
+    padding: 22px 0;
+    border-top: 4px solid var(--cor-laranja);
+    background: var(--cor-azul-escuro);
+    color: #FFFFFF;
     text-align: center;
-    padding: 20px 0;
 }
 
 .footer p {
-    color: #b0b0b0;
-    margin: 0 0 10px 0;
-    font-size: 0.9rem;
+    margin: 0 0 10px;
+    color: rgba(255, 255, 255, 0.74);
+    font-size: 0.88rem;
 }
 
 .footer-links {
@@ -301,14 +393,13 @@ body {
 }
 
 .footer-links a {
-    color: #ff6b00;
-    text-decoration: none;
     margin: 0 5px;
-    font-size: 0.9rem;
+    color: var(--cor-laranja);
+    font-size: 0.88rem;
+    text-decoration: none;
 }
 
 .footer-links a:hover {
+    color: #FFFFFF;
     text-decoration: underline;
-    color: #ffffff;
 }
-

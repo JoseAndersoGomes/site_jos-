@@ -1,27 +1,29 @@
 /* ==========================================================================
    Dashboard — Meu Mundo NBA
-   Estilo inspirado em painéis estatísticos da NBA.
+   Tema claro com menu azul, cartões brancos e destaques laranja.
    ========================================================================== */
 
 .dashboard-page {
-    --menu: #0c1524;
-    --card: #111b2c;
-    --card-hover: #152136;
-    --borda: #22314a;
-    --texto: #e8edf5;
-    --texto-fraco: #93a0b4;
-    --azul: #1d428a;
-    --azul-claro: #5d8be8;
-    --vermelho: #c8102e;
-    --vermelho-claro: #e2455f;
+    --menu: #1D428A;
+    --menu-escuro: #142C5C;
+    --card: #FFFFFF;
+    --card-hover: #FFFDF9;
+    --borda: #E1E6ED;
+    --texto: #1E242B;
+    --texto-fraco: #5B6673;
+    --laranja: #FF6B00;
+    --laranja-claro: #FFF3E8;
+    --azul: #1D428A;
+    --azul-claro: #EAF0FA;
+    --vermelho: #C8102E;
     --sidebar-w: 248px;
 
     min-height: 100vh;
     margin: 0;
     padding: 0;
+    background: #F8F9FA;
     color: var(--texto);
-    font-family: 'Barlow', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(180deg, #0a1322 0%, #070b12 100%);
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .dashboard-page *,
@@ -35,23 +37,23 @@
 }
 
 /* ==========================================================================
-   Menu lateral
+   Menu lateral azul
    ========================================================================== */
 
 .dashboard-page .header-left {
     position: fixed;
     inset: 0 auto 0 0;
     z-index: 100;
-    width: var(--sidebar-w);
-    height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
     gap: 0;
+    width: var(--sidebar-w);
+    height: 100vh;
     padding: 24px 18px 18px;
-    border-right: 1px solid var(--borda);
-    background-color: var(--menu);
+    border-right: 0;
+    background: var(--menu);
 }
 
 .marca {
@@ -59,17 +61,17 @@
     align-items: center;
     gap: 11px;
     padding: 0 4px 20px;
-    border-bottom: 1px solid var(--borda);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     text-decoration: none;
 }
 
 .marca::before {
     content: "";
     width: 4px;
-    height: 32px;
+    height: 34px;
     flex-shrink: 0;
     border-radius: 2px;
-    background: linear-gradient(180deg, var(--azul) 50%, var(--vermelho) 50%);
+    background: var(--laranja);
 }
 
 .marca > span {
@@ -79,27 +81,32 @@
 }
 
 .marca strong {
-    color: #ffffff;
-    font-size: 0.95rem;
-    font-weight: 700;
+    color: #FFFFFF;
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    font-size: 0.92rem;
+    font-weight: 800;
     line-height: 1.2;
 }
 
 .marca small {
-    margin-top: 2px;
-    color: var(--texto-fraco);
+    margin-top: 3px;
+    color: rgba(255, 255, 255, 0.66);
     font-size: 0.68rem;
     font-weight: 400;
 }
 
+.marca:hover strong {
+    color: var(--laranja);
+}
+
 .usuario {
     padding: 20px 4px;
-    border-bottom: 1px solid var(--borda);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .usuario > span {
     display: block;
-    color: #6f7b90;
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.64rem;
     font-weight: 600;
     letter-spacing: 0.1em;
@@ -109,8 +116,9 @@
 .usuario h3 {
     margin: 4px 0 0;
     overflow: hidden;
-    color: #dfe5ef;
-    font-size: 0.95rem;
+    color: #FFFFFF;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 0.94rem;
     font-weight: 600;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -119,7 +127,7 @@
 .dashboard-page .menu-painel {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 5px;
     margin-top: 16px;
 }
 
@@ -128,35 +136,35 @@
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
-    border-radius: 6px;
-    color: #aab4c5;
-    font-size: 0.88rem;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.86rem;
     font-weight: 500;
     text-decoration: none;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .dashboard-page .menu-painel a i {
     width: 16px;
     flex-shrink: 0;
-    color: #7d889c;
+    color: rgba(255, 255, 255, 0.7);
     font-size: 0.85rem;
     text-align: center;
 }
 
 .dashboard-page .menu-painel a:hover {
-    color: #ffffff;
-    background-color: var(--card-hover);
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
 }
 
 .dashboard-page .menu-painel a.ativo {
-    color: #ffffff;
-    background-color: var(--azul);
-    font-weight: 600;
+    background-color: var(--laranja);
+    color: var(--texto);
+    font-weight: 700;
 }
 
 .dashboard-page .menu-painel a.ativo i {
-    color: #ffffff;
+    color: var(--texto);
 }
 
 .btn-sair {
@@ -167,27 +175,27 @@
     width: 100%;
     margin-top: auto;
     padding: 10px 12px;
-    border: 1px solid var(--borda);
-    border-radius: 6px;
-    color: #aab4c5;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
     background-color: transparent;
+    color: #FFFFFF;
     font-family: inherit;
     font-size: 0.84rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-sair:hover {
-    border-color: #6f3535;
-    color: #f29a92;
-    background-color: #1a1418;
+    background-color: var(--vermelho);
+    border-color: var(--vermelho);
+    color: #FFFFFF;
 }
 
 .dashboard-page a:focus-visible,
 .dashboard-page .btn-sair:focus-visible {
-    outline: 2px solid var(--azul-claro);
-    outline-offset: 2px;
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
 }
 
 /* ==========================================================================
@@ -203,7 +211,7 @@
     height: auto;
     margin-left: var(--sidebar-w);
     overflow: visible;
-    background: none;
+    background: #F8F9FA;
 }
 
 .dashboard-page .dash::before {
@@ -218,7 +226,7 @@
     z-index: 0;
     width: 640px;
     height: 640px;
-    border: 1px solid rgba(93, 139, 232, 0.08);
+    border: 1px solid rgba(29, 66, 138, 0.07);
     border-radius: 50%;
     pointer-events: none;
 }
@@ -243,7 +251,7 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 6px;
-    color: var(--vermelho-claro);
+    color: var(--laranja);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.14em;
@@ -254,26 +262,25 @@
     content: "";
     width: 18px;
     height: 3px;
-    background-color: var(--vermelho-claro);
+    background-color: var(--laranja);
 }
 
 .cabecalho h1 {
     margin: 0;
-    color: #ffffff;
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: clamp(2.3rem, 4vw, 3rem);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: 0.95;
-    text-transform: uppercase;
+    color: var(--azul);
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    font-size: clamp(2rem, 3.6vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
 }
 
 .cabecalho p {
-    max-width: 62ch;
+    max-width: 64ch;
     margin: 10px 0 0;
     color: var(--texto-fraco);
     font-size: 0.9rem;
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
 .secao {
@@ -292,25 +299,25 @@
     align-items: center;
     gap: 8px;
     margin: 0;
-    color: #f3f6fb;
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: 1.35rem;
-    font-weight: 400;
-    letter-spacing: 0.03em;
-    line-height: 1;
-    text-transform: uppercase;
+    color: var(--azul);
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.2;
 }
 
 .secao-topo h2::before {
     content: "";
-    width: 3px;
-    height: 16px;
+    width: 4px;
+    height: 18px;
     flex-shrink: 0;
-    background-color: var(--vermelho);
+    border-radius: 2px;
+    background-color: var(--laranja);
 }
 
 .secao-topo span {
-    color: #778398;
+    color: var(--texto-fraco);
     font-size: 0.76rem;
 }
 
@@ -324,10 +331,10 @@
     gap: 12px;
     margin-bottom: 8px;
     padding: 0 14px;
-    color: #6f7c92;
+    color: var(--texto-fraco);
     font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
@@ -351,7 +358,7 @@
     counter-reset: rank;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
     width: 100%;
     margin: 0;
 }
@@ -365,10 +372,11 @@
     min-width: 0;
     padding: 12px 14px;
     border: 1px solid var(--borda);
-    border-radius: 6px;
-    color: var(--texto);
+    border-radius: 10px;
     background-color: var(--card);
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    color: var(--texto);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .card-ranking::before {
@@ -378,29 +386,30 @@
     width: 30px;
     height: 30px;
     flex-shrink: 0;
-    border: 1px solid #2b3c57;
-    border-radius: 4px;
-    color: #8c9ab0;
-    background-color: #182337;
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: 1.1rem;
-    font-weight: 400;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background-color: var(--azul-claro);
+    color: var(--azul);
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
     line-height: 1;
 }
 
 .card-ranking:nth-child(1)::before {
-    border-color: var(--vermelho);
-    color: #ffffff;
-    background-color: var(--vermelho);
+    border-color: var(--laranja);
+    background-color: var(--laranja);
+    color: var(--texto);
 }
 
 .card-ranking:nth-child(1) {
-    box-shadow: inset 3px 0 0 var(--vermelho);
+    box-shadow: inset 4px 0 0 var(--laranja), 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .card-ranking:hover {
-    border-color: #36507a;
-    background-color: var(--card-hover);
+    border-color: var(--laranja);
+    box-shadow: var(--sombra, 0 4px 12px rgba(0, 0, 0, 0.08));
+    transform: translateY(-2px);
 }
 
 .card-ranking img {
@@ -409,9 +418,9 @@
     padding: 3px;
     flex-shrink: 0;
     border: 1px solid var(--borda);
-    border-radius: 5px;
+    border-radius: 6px;
+    background-color: #F8F9FA;
     object-fit: contain;
-    background-color: #0d1624;
 }
 
 .card-ranking > div {
@@ -427,7 +436,8 @@
     margin: 0;
     overflow: hidden;
     color: var(--texto);
-    font-size: 0.92rem;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 0.9rem;
     font-weight: 600;
     white-space: nowrap;
     text-overflow: ellipsis;
@@ -439,11 +449,10 @@
     padding-left: 12px;
     flex-shrink: 0;
     border-left: 1px solid var(--borda);
-    color: #d6deea;
-    font-family: 'Bebas Neue', Impact, sans-serif;
-    font-size: 1rem;
-    font-weight: 400;
-    letter-spacing: 0.02em;
+    color: var(--laranja);
+    font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
     text-align: right;
     white-space: nowrap;
 }
@@ -457,9 +466,9 @@
     overflow: hidden;
     padding: 18px 16px 10px;
     border: 1px solid var(--borda);
-    border-radius: 10px;
-    background-color: #ffffff;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    border-radius: 12px;
+    background-color: var(--card);
+    box-shadow: var(--sombra, 0 4px 12px rgba(0, 0, 0, 0.08));
 }
 
 .grafico-card::before {
@@ -468,8 +477,8 @@
     top: 0;
     right: 0;
     left: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--azul) 0 50%, var(--vermelho) 50% 100%);
+    height: 4px;
+    background: linear-gradient(90deg, var(--laranja) 0 50%, var(--azul) 50% 100%);
 }
 
 .graph {
@@ -497,14 +506,14 @@
 
 .rodape {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    flex-wrap: wrap;
     margin-top: 34px;
     padding-top: 16px;
     border-top: 1px solid var(--borda);
-    color: #667287;
+    color: var(--texto-fraco);
     font-size: 0.74rem;
 }
 
@@ -529,8 +538,8 @@
         gap: 10px 14px;
         padding: 12px 18px;
         border-right: 0;
-        border-bottom: 1px solid var(--borda);
-        background-color: var(--menu);
+        border-bottom: 4px solid var(--laranja);
+        background: var(--menu);
     }
 
     .marca {
@@ -555,7 +564,7 @@
         flex: 1 1 140px;
         justify-content: center;
         padding: 9px 10px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
     }
 
     .btn-sair {
@@ -588,7 +597,7 @@
 
 @media (max-width: 620px) {
     .cabecalho h1 {
-        font-size: 2.2rem;
+        font-size: 1.9rem;
     }
 
     .grafico-card {
@@ -616,11 +625,11 @@
     }
 
     .marca strong {
-        font-size: 0.86rem;
+        font-size: 0.84rem;
     }
 
     .cabecalho h1 {
-        font-size: 2rem;
+        font-size: 1.7rem;
     }
 
     .card-ranking {
@@ -628,7 +637,7 @@
     }
 
     .dashboard-page .menu-painel a {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
     }
 
     .graph {

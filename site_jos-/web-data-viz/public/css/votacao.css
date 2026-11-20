@@ -1,236 +1,309 @@
-/* 1. CONFIGURACOES GERAIS */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   Meu Mundo NBA — votação
+   Tema claro com cartões brancos e destaque laranja.
+   ========================================================================== */
+
+body.vote-page {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
 }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background-image: url('../assets/imgs/banner-fundo.jpeg');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-position: center;
-  color: #1f2937;
+.vote-main {
+    min-height: 70vh;
+    padding-bottom: clamp(56px, 8vw, 100px);
 }
 
-/* Fundo escuro suave por cima da imagem para o texto ficar legível */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: rgba(255, 255, 255, 0.75);
-  z-index: -1;
+/* ==========================================================================
+   Cabeçalho da página
+   ========================================================================== */
+
+.vote-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: end;
+    gap: 24px 60px;
+    padding-top: clamp(44px, 6vw, 72px);
+    padding-bottom: clamp(28px, 4vw, 44px);
+    border-bottom: 1px solid var(--cor-borda);
 }
 
-/* 2. CABECALHO */
-.header {
-  background: linear-gradient(90deg, #0b1f4b, #17408b);
-  padding: 18px 24px;
-  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.2);
+.vote-hero h1 {
+    max-width: 14ch;
+    margin: 12px 0 0;
+    color: var(--cor-azul);
+    font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+    line-height: 1.05;
 }
 
-.header .container {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+.vote-hero h1 em {
+    color: var(--cor-laranja);
+    font-style: normal;
 }
 
-.logo {
-  color: white;
-  font-size: 24px;
-  font-weight: bold;
-  text-decoration: none;
+.vote-hero > p {
+    max-width: 42ch;
+    margin: 0;
+    justify-self: end;
+    color: var(--cor-texto-suave);
+    font-size: 0.98rem;
 }
 
-.logo span {
-  color: #f97316;
+/* ==========================================================================
+   Grade de times
+   ========================================================================== */
+
+.vote-body {
+    padding-top: clamp(28px, 4vw, 44px);
 }
 
-.navbar {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.navbar a {
-  color: #e5e7eb;
-  text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 6px;
-  transition: 0.2s;
-}
-
-.navbar a:hover,
-.navbar a.ativo {
-  background-color: #f97316;
-  color: white;
-}
-
-/* 3. CAIXA DE VOTACAO */
-.votacao-container {
-  width: 92%;
-  max-width: 1000px;
-  margin: 40px auto;
-  padding: 32px;
-  flex: 1;
-  text-align: center;
-  background-color: white;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
-}
-
-.votacao-container h2 {
-  color: #17408b;
-  font-size: 30px;
-  margin-bottom: 8px;
-}
-
-.votacao-container > p {
-  color: #6b7280;
-  margin-bottom: 24px;
-}
-
-/* 4. LISTA DE TIMES */
 .times {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 16px;
-  margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 18px);
 }
 
 .card-time {
-  width: 150px;
-  cursor: pointer;
+    position: relative;
+    display: block;
+    padding: 24px 16px 20px;
+    border: 2px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-card);
+    box-shadow: var(--sombra);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Esconde a bolinha do radio, mas o input continua funcionando */
 .card-time input {
-  display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
 }
 
 .conteudo-time {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 18px 12px;
-  background-color: #f8fafc;
-  border: 2px solid #e5e7eb;
-  border-radius: 12px;
-  transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
 }
 
-.card-time:hover .conteudo-time {
-  border-color: #f97316;
-  transform: translateY(-4px);
-  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.18);
-}
-
-/* Quando o radio estiver marcado, o card logo abaixo muda de cor */
-.card-time input:checked + .conteudo-time {
-  border-color: #f97316;
-  background-color: #fff7ed;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
-}
-
-.times img {
-  width: 84px;
-  height: 84px;
-  object-fit: contain;
+.conteudo-time img {
+    width: 86px;
+    height: 86px;
+    object-fit: contain;
+    transition: transform 0.2s ease;
 }
 
 .nome-time {
-  font-weight: bold;
-  color: #17408b;
+    color: var(--cor-azul);
+    font-family: var(--fonte-titulo);
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.2;
 }
 
-.card-time input:checked + .conteudo-time .nome-time {
-  color: #c2410c;
+.cidade-time {
+    color: var(--cor-texto-suave);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-/* 5. BOTAO */
-.botao {
-  padding: 14px 36px;
-  border: none;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #f97316, #ea580c);
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
+/* Selo de escolhido */
+.card-time::after {
+    content: "✓";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--cor-laranja);
+    color: var(--cor-texto);
+    font-size: 0.8rem;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.botao:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.35);
+.card-time:hover {
+    transform: translateY(-3px);
+    border-color: var(--cor-laranja);
+    box-shadow: var(--sombra-forte);
 }
 
-/* 6. MENSAGEM DE RESULTADO */
-.resultado {
-  min-height: 28px;
-  margin-top: 18px;
-  font-weight: bold;
+.card-time:hover .conteudo-time img {
+    transform: scale(1.05);
 }
 
-.resultado.sucesso {
-  color: #15803d;
+.card-time:has(input:checked),
+.card-time.is-selected {
+    border-color: var(--cor-laranja);
+    background: var(--cor-laranja-claro);
+    box-shadow: 0 6px 16px rgba(255, 107, 0, 0.18);
 }
 
-.resultado.erro {
-  color: #b91c1c;
+.card-time:has(input:checked)::after,
+.card-time.is-selected::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card-time:has(input:checked) .conteudo-time img,
+.card-time.is-selected .conteudo-time img {
+    transform: scale(1.05);
+}
+
+.card-time:focus-within {
+    outline: 3px solid rgba(255, 107, 0, 0.4);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Ações do voto
+   ========================================================================== */
+
+.vote-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 28px;
+    margin-top: clamp(28px, 4vw, 40px);
+}
+
+.vote-actions .btn {
+    min-width: 200px;
+}
+
+.vote-actions .btn:disabled {
+    cursor: wait;
+    opacity: 0.6;
+    transform: none;
+    box-shadow: none;
 }
 
 .link-resultados {
-  display: inline-block;
-  margin-top: 10px;
-  color: #17408b;
-  font-weight: bold;
-  text-decoration: none;
-  border-bottom: 2px solid #f97316;
+    color: var(--cor-azul);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--cor-laranja);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
 }
 
 .link-resultados:hover {
-  color: #f97316;
+    color: var(--cor-laranja);
 }
 
-/* 7. RODAPE */
-.footer {
-  padding: 18px;
-  background-color: #0b1f4b;
-  color: #cbd5e1;
-  text-align: center;
-  font-size: 14px;
+/* ==========================================================================
+   Mensagem do resultado (o JS troca a classe)
+   ========================================================================== */
+
+.resultado {
+    max-width: 62ch;
+    min-height: 24px;
+    margin: 20px auto 0;
+    padding: 0;
+    color: var(--cor-texto-suave);
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
 }
 
-/* 8. AJUSTE PARA CELULAR */
-@media (max-width: 600px) {
-  .votacao-container {
-    margin: 20px auto;
-    padding: 20px;
-  }
+.resultado:not(:empty) {
+    padding: 12px 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-pequeno);
+    background: var(--cor-card);
+}
 
-  .votacao-container h2 {
-    font-size: 24px;
-  }
+.resultado.sucesso {
+    border-color: #B9E3C8;
+    background: var(--cor-verde-claro);
+    color: var(--cor-verde);
+}
 
-  .card-time {
-    width: 130px;
-  }
+.resultado.erro {
+    border-color: #F3C2C9;
+    background: #FDECEE;
+    color: #9B1026;
+}
 
-  .times img {
-    width: 70px;
-    height: 70px;
-  }
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+
+@media (max-width: 960px) {
+    .vote-hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 14px;
+    }
+
+    .vote-hero > p {
+        justify-self: start;
+        max-width: 58ch;
+    }
+
+    .times {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .times {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .conteudo-time img {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+@media (max-width: 520px) {
+    .vote-actions {
+        flex-direction: column;
+    }
+
+    .vote-actions .btn {
+        width: 100%;
+    }
+
+    .card-time {
+        padding: 20px 12px 16px;
+    }
+
+    .conteudo-time img {
+        width: 62px;
+        height: 62px;
+    }
+
+    .nome-time {
+        font-size: 0.98rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .card-time,
+    .conteudo-time img,
+    .card-time::after {
+        transition: none;
+    }
+
+    .card-time:hover {
+        transform: none;
+    }
 }

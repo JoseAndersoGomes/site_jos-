@@ -118,7 +118,17 @@ function transformarEmDiv({ idAquario, temp, grauDeAviso, grauDeAvisoCor }) {
 }
 
 function atualizacaoPeriodica() {
-    JSON.parse(sessionStorage.AQUARIOS).forEach(item => {
+    var aquarios = [];
+    try {
+        aquarios = JSON.parse(sessionStorage.AQUARIOS || '[]') || [];
+    } catch (error) {
+        aquarios = [];
+    }
+    if (!Array.isArray(aquarios)) {
+        aquarios = [];
+    }
+
+    aquarios.forEach(item => {
         obterdados(item.id)
     });
     setTimeout(atualizacaoPeriodica, 5000);

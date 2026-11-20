@@ -1,81 +1,227 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Desafio de arremesso do Meu Mundo NBA: pare o marcador no ponto certo e dispute dez arremessos.">
+    <title>Desafio de arremesso — Meu Mundo NBA</title>
 
-    <title>AquaTech | Simulador</title>
-
+    <script>document.documentElement.classList.add('js');</script>
     <script src="./js/sessao.js"></script>
 
-    <link rel="stylesheet" href="./css/estilo.css">
+    <link rel="stylesheet" href="./css/site.css">
+    <link rel="stylesheet" href="./css/simulador.css">
     <link rel="icon" href="./assets/icon/favicon2.ico">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
 </head>
 
 <body>
 
-    <!--header inicio-->
-    <div class="header">
-        <div class="container">
-            <h1 class="titulo">AquaTech</h1>
-            <ul class="navbar">
-                <li>
-                    <a href="./index.html">Inicial</a>
-                </li>
-                <li class="agora">Simulador</li>
-                <li>|</li>
-                <li>
-                    <a href="./login.html">Login</a>
-                </li>
-                <li>
-                    <a href="./login.html">Cadastro</a>
-                </li>
-            </ul>
+    <header class="site-header site-header--solid" data-header>
+        <div class="site-header__inner">
+            <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="40" height="40">
+                <span class="brand__name">Meu Mundo <b>NBA</b></span>
+            </a>
+
+            <nav class="site-nav" id="siteNav" aria-label="Navegação principal">
+                <a href="index.html">Início</a>
+                <a href="historia_basquete.html">História</a>
+                <a href="minha_vida_basquete.html">Minha história</a>
+                <a href="lenda_michael_jordan.html">Lendas</a>
+                <a href="votacao.html">Votação</a>
+                <a href="simulador.html" aria-current="page">Desafio</a>
+            </nav>
+
+            <div class="site-header__actions">
+                <a class="btn btn--orange btn--sm" href="votacao.html">Votar</a>
+                <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="siteNav"
+                    aria-expanded="false" data-menu-toggle>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
-    </div>
+    </header>
 
+    <main>
 
-    <!-- simulador inicio -->
-    <div class="simulador">
-        <div class="container">
-            <h2>Simulador</h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Accusantium tempora architecto sint fugit
-                dolorum? Ipsum laborum magnam similique labore, voluptate amet reprehenderit rem ab blanditiis quisquam
-                laboriosam eaque alias. Reiciendis. Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Accusantium tempora architecto sint fugit dolorum? Ipsum laborum magnam similique labore, voluptate amet
-                reprehenderit rem ab blanditiis quisquam laboriosam eaque alias. Reiciendis.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Accusantium tempora architecto sint fugit
-                dolorum? Ipsum laborum magnam similique labore, voluptate amet reprehenderit rem ab blanditiis quisquam
-                laboriosam eaque alias. Reiciendis. Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Accusantium tempora architecto sint fugit dolorum? Ipsum laborum magnam similique labore, voluptate amet
-                reprehenderit rem ab blanditiis quisquam laboriosam eaque alias. Reiciendis.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Accusantium tempora architecto sint fugit
-                dolorum? Ipsum laborum magnam similique labore, voluptate amet reprehenderit rem ab blanditiis quisquam
-                laboriosam eaque alias. Reiciendis. Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Accusantium tempora architecto sint fugit dolorum? Ipsum laborum magnam similique labore, voluptate amet
-                reprehenderit rem ab blanditiis quisquam laboriosam eaque alias. Reiciendis.</p>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Accusantium tempora architecto sint fugit
-                dolorum? Ipsum laborum magnam similique labore, voluptate amet reprehenderit rem ab blanditiis quisquam
-                laboriosam eaque alias. Reiciendis. Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Accusantium tempora architecto sint fugit dolorum? Ipsum laborum magnam similique labore, voluptate amet
-                reprehenderit rem ab blanditiis quisquam laboriosam eaque alias. Reiciendis.</p>
+        <!-- Introdução -->
+        <section class="wrap sim-hero">
+            <div>
+                <p class="eyebrow">Desafio de arremesso</p>
+                <h1>Dez arremessos. Uma <em>rotina</em>.</h1>
+                <p class="sim-hero__deck">
+                    O jogo é simples: o marcador corre de um lado ao outro. Pare no ponto
+                    certo para acertar a cesta. A cada arremesso, a velocidade aumenta —
+                    como na vida real, quando o cansaço chega no fim do quarto.
+                </p>
+            </div>
 
+            <aside class="sim-rules" aria-label="Como jogar">
+                <h2>Como jogar</h2>
+                <ol>
+                    <li><span>Clique em <strong>Começar desafio</strong> para liberar o marcador.</span></li>
+                    <li><span>Espere o marcador chegar perto do centro da régua.</span></li>
+                    <li><span>Clique em <strong>Arremessar</strong> ou aperte a barra de espaço.</span></li>
+                    <li><span>São dez arremessos. O recorde fica salvo neste navegador.</span></li>
+                </ol>
+            </aside>
+        </section>
+
+        <!-- Jogo -->
+        <section class="sim-section">
+            <div class="wrap">
+                <div class="sim-board" id="simGame">
+                    <div class="sim-scoreboard" aria-live="polite">
+                        <div class="sim-score">
+                            <span id="simScore">0</span>
+                            <small>Pontos</small>
+                        </div>
+                        <div class="sim-score">
+                            <span id="simShots">0/10</span>
+                            <small>Arremessos</small>
+                        </div>
+                        <div class="sim-score">
+                            <span id="simBest">0</span>
+                            <small>Seu recorde</small>
+                        </div>
+                    </div>
+
+                    <div class="sim-court" id="simCourt" aria-hidden="true">
+                        <div class="sim-hoop">
+                            <div class="sim-backboard"></div>
+                            <div class="sim-rim"></div>
+                            <div class="sim-net"></div>
+                        </div>
+
+                        <div class="sim-ball"></div>
+
+                        <p class="sim-message" id="simMessage">Clique em começar para liberar o marcador.</p>
+                    </div>
+
+                    <div class="sim-meter-wrap">
+                        <div class="sim-meter">
+                            <span class="sim-zone sim-zone--ok"></span>
+                            <span class="sim-zone sim-zone--good"></span>
+                            <span class="sim-zone sim-zone--perfect"></span>
+                            <span class="sim-marker" id="simMarker"></span>
+                        </div>
+                        <div class="sim-meter-labels" aria-hidden="true">
+                            <span>Erro</span>
+                            <span>Meio</span>
+                            <span>Cesta</span>
+                            <span>Meio</span>
+                            <span>Erro</span>
+                        </div>
+                    </div>
+
+                    <div class="sim-controls">
+                        <button class="btn btn--orange" type="button" id="simStart">Começar desafio</button>
+                        <button class="btn btn--ghost" type="button" id="simShoot" disabled>Arremessar</button>
+                        <button class="btn btn--ghost" type="button" id="simReset">Zerar</button>
+                    </div>
+
+                    <p class="sim-hint">
+                        Atalho: <kbd>Espaço</kbd> também arremessa. A régua fica mais rápida
+                        depois de cada tentativa.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dicas -->
+        <section class="section section--paper-alt">
+            <div class="wrap">
+                <div class="section-head" data-reveal>
+                    <div>
+                        <p class="eyebrow">Do jogo para a quadra</p>
+                        <h2>O arremesso começa antes da bola sair da mão</h2>
+                    </div>
+                    <p>
+                        Três detalhes que qualquer jogador ouve desde os primeiros treinos —
+                        e que também valem para o desafio.
+                    </p>
+                </div>
+
+                <div class="lessons" data-reveal>
+                    <article class="lesson">
+                        <span class="lesson__num">01</span>
+                        <h3>Base firme</h3>
+                        <p>Pés na largura dos ombros e joelhos levemente flexionados. A força começa no chão.</p>
+                    </article>
+
+                    <article class="lesson">
+                        <span class="lesson__num">02</span>
+                        <h3>Cotovelo alinhado</h3>
+                        <p>O braço de arremesso sobe reto, embaixo da bola, apontando para o aro.</p>
+                    </article>
+
+                    <article class="lesson">
+                        <span class="lesson__num">03</span>
+                        <h3>Rotina de repetição</h3>
+                        <p>Mesmo movimento, mesma respiração. Consistência vence a pressa.</p>
+                    </article>
+
+                    <article class="lesson">
+                        <span class="lesson__num">04</span>
+                        <h3>Próximo arremesso</h3>
+                        <p>Errou? O jogo não para. Respire, ajuste e prepare o seguinte.</p>
+                    </article>
+                </div>
+
+                <div class="actions-center" data-reveal>
+                    <a class="btn btn--ink" href="minha_vida_basquete.html">
+                        Ler minha história <span class="btn__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a class="btn btn--light-on-paper" href="votacao.html">Votar no meu time</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand" href="index.html" aria-label="Meu Mundo NBA — início">
+                        <img src="./assets/imgs/nba-oficial.png" alt="" class="brand__logo" width="52" height="52">
+                        <span class="brand__name">Meu Mundo <b>NBA</b></span>
+                    </a>
+                    <p>
+                        Um projeto acadêmico sobre basquete, cultura e histórias
+                        que atravessam gerações.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Navegue</h3>
+                    <a href="historia_basquete.html">História do basquete</a>
+                    <a href="minha_vida_basquete.html">Minha história</a>
+                    <a href="lenda_michael_jordan.html">Michael Jordan</a>
+                    <a href="lenda_kobe_bryant.html">Kobe Bryant</a>
+                    <a href="lenda_lebron_james.html">LeBron James</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Projeto</h3>
+                    <a href="votacao.html">Votação</a>
+                    <a href="simulador.html">Desafio de arremesso</a>
+                    <a href="login.html">Entrar</a>
+                    <a href="cadastro.html">Criar conta</a>
+                    <a href="creditos.html">Créditos das imagens</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Meu Mundo NBA. Projeto acadêmico SPTech.</p>
+                <p>Feito com basquete, não com atalhos.</p>
+            </div>
         </div>
-    </div>
-    <!-- simulador fim -->
+    </footer>
 
-    <!--footer inicio-->
-    <div class="footer">
-        <div class="container">
-            <h4>Feito com amor por aluno &hearts; SPTech &copy; 2023-2026</h4>
-        </div>
-    </div>
-    <!--footer fim-->
-
-
+    <script src="./js/site.js"></script>
+    <script src="./js/simulador.js"></script>
 </body>
 
 </html>
