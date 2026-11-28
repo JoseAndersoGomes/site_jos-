@@ -11,8 +11,8 @@
     <script>
         // A votação só pode ser acessada por usuários logados.
         // A lógica de login e de voto não é alterada; apenas a entrada é verificada.
-        if (!sessionStorage.EMAIL_USUARIO || !sessionStorage.NOME_USUARIO) {
-            window.location.replace("login.html");
+if (!sessionStorage.EMAIL_USUARIO || !sessionStorage.NOME_USUARIO || !sessionStorage.ID_USUARIO) {
+                window.location.replace("login.html");
         }
     </script>
     <link rel="stylesheet" href="./css/site.css">
@@ -64,7 +64,7 @@
             <form id="votacaoForm">
                 <div class="times">
                     <label class="card-time">
-                        <input type="radio" name="time" value="Lakers" aria-label="Votar no Los Angeles Lakers" />
+                        <input type="radio" name="time" value="1" aria-label="Votar no Los Angeles Lakers" />
                         <span class="conteudo-time">
                             <img src="./assets/times/lakers.png" alt="Escudo do Los Angeles Lakers" />
                             <span class="nome-time">Lakers</span>
@@ -73,7 +73,7 @@
                     </label>
 
                     <label class="card-time">
-                        <input type="radio" name="time" value="Bulls" aria-label="Votar no Chicago Bulls" />
+                        <input type="radio" name="time" value="2" aria-label="Votar no Chicago Bulls" />
                         <span class="conteudo-time">
                             <img src="./assets/times/bulls.png" alt="Escudo do Chicago Bulls" />
                             <span class="nome-time">Bulls</span>
@@ -82,7 +82,7 @@
                     </label>
 
                     <label class="card-time">
-                        <input type="radio" name="time" value="Celtics" aria-label="Votar no Boston Celtics" />
+                        <input type="radio" name="time" value="3" aria-label="Votar no Boston Celtics" />
                         <span class="conteudo-time">
                             <img src="./assets/times/celtics.png" alt="Escudo do Boston Celtics" />
                             <span class="nome-time">Celtics</span>
@@ -91,7 +91,7 @@
                     </label>
 
                     <label class="card-time">
-                        <input type="radio" name="time" value="Warriors" aria-label="Votar no Golden State Warriors" />
+                        <input type="radio" name="time" value="4" aria-label="Votar no Golden State Warriors" />
                         <span class="conteudo-time">
                             <img src="./assets/times/warriors.png" alt="Escudo do Golden State Warriors" />
                             <span class="nome-time">Warriors</span>
@@ -100,7 +100,7 @@
                     </label>
 
                     <label class="card-time">
-                        <input type="radio" name="time" value="Kings" aria-label="Votar no Sacramento Kings" />
+                        <input type="radio" name="time" value="5" aria-label="Votar no Sacramento Kings" />
                         <span class="conteudo-time">
                             <img src="./assets/times/kings.png" alt="Escudo do Sacramento Kings" />
                             <span class="nome-time">Kings</span>
@@ -109,7 +109,7 @@
                     </label>
 
                     <label class="card-time">
-                        <input type="radio" name="time" value="Heat" aria-label="Votar no Miami Heat" />
+                        <input type="radio" name="time" value="6" aria-label="Votar no Miami Heat" />
                         <span class="conteudo-time">
                             <img src="./assets/times/heat.png" alt="Escudo do Miami Heat" />
                             <span class="nome-time">Heat</span>
@@ -118,7 +118,7 @@
                     </label>
 
                     <label class="card-time">
-                        <input type="radio" name="time" value="Spurs" aria-label="Votar no San Antonio Spurs" />
+                        <input type="radio" name="time" value="7" aria-label="Votar no San Antonio Spurs" />
                         <span class="conteudo-time">
                             <img src="./assets/times/spurs.png" alt="Escudo do San Antonio Spurs" />
                             <span class="nome-time">Spurs</span>
@@ -127,7 +127,7 @@
                     </label>
 
                     <label class="card-time">
-                        <input type="radio" name="time" value="Mavericks" aria-label="Votar no Dallas Mavericks" />
+                        <input type="radio" name="time" value="8" aria-label="Votar no Dallas Mavericks" />
                         <span class="conteudo-time">
                             <img src="./assets/times/mavericks.png" alt="Escudo do Dallas Mavericks" />
                             <span class="nome-time">Mavericks</span>
@@ -203,8 +203,8 @@
         form.addEventListener("submit", function (e) {
             e.preventDefault();
 
-            const timeEscolhido = form.time.value;
-
+              const timeEscolhido = form.time.value;
+            const pessoa = sessionStorage.ID_USUARIO;
             if (!timeEscolhido) {
                 mensagem.textContent = "Escolha um time antes de confirmar seu voto.";
                 mensagem.className = "resultado erro";
@@ -221,7 +221,8 @@
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    nomeServer: timeEscolhido
+                    timeServer: timeEscolhido,
+                    pessoaServer:pessoa
                 })
             })
                 .then(function (resposta) {
