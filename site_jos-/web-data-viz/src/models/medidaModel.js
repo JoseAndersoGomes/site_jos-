@@ -4,11 +4,13 @@ function buscarVotos() {
 
     var instrucaoSql = `
         SELECT 
-            times.nome, 
+            times.nome as nome, 
             COUNT(times.nome) AS qtd_votos
-        FROM times
+        FROM votos
+        INNER JOIN times
+        ON votos.fk_time = times.id
         GROUP BY times.nome
-        ORDER BY qtd_votos DESC;
+;
     `;
     
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
@@ -22,11 +24,13 @@ function buscarVotosEmTempoReal() {
 
     var instrucaoSql = `
         SELECT 
-            times.nome, 
+            times.nome as nome, 
             COUNT(times.nome) AS qtd_votos
-        FROM times
+        FROM votos
+        INNER JOIN times
+        ON votos.fk_time = times.id
         GROUP BY times.nome
-        ORDER BY qtd_votos DESC;
+;
     `;
 
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
